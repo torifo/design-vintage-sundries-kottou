@@ -4,28 +4,31 @@
 
 <a id="english"></a>
 
-# IKKOKU — design-vintage-sundries-kottou
+# ITTOKU — design-vintage-sundries-kottou
 
 > **"Handed down from Edo to Heisei."**
 
 A design study exploring a fictional Kyoto kobijutsu (fine antiques) dealer — third-generation, Kyoto Bijutsu Club affiliated — targeting **a 58-year-old art-history lecturer who collects Edo-period imari, Tang painting, and tea ware** and refuses anything with restoration ambiguity.
 
-IKKOKU is a fictional dealer created for this design study.
+ITTOKU is a fictional dealer created for this design study.
 
 ## Overview
 
 | | |
 |---|---|
-| **Brand** | IKKOKU (古美術 一徳) |
+| **Brand** | ITTOKU (古美術 一徳) |
 | **Persona** | kottou (Antiques / kobijutsu) |
 | **Live Site** | [design.vintage-sundries-kottou.riumu.net](https://design.vintage-sundries-kottou.riumu.net/) |
 
 ## Design Concept
 
-- **Color**: Lacquer black `#0c0a08` × deep navy `#1f2e4a` × old gold `#b88a3a` × porcelain `#f4f0e6` × cinnabar seal `#a8302a`
-- **Typography**: Yuji Syuku (display, vertical) × Shippori Mincho B1 (subhead) × Noto Serif JP (body)
+- **Color**: Lacquer black `#0c0a08` × deep navy `#1f2e4a` × old gold `#b88a3a` × porcelain `#f4f0e6` × cinnabar seal `#a8302a`. Gold and cinnabar are for lines, frames, seals and large numerals; small text uses `#c89c51` (gold), `#a89f94` (grey), `#de5a54` (cinnabar)
+- **Typography**: Yuji Syuku (display, vertical, buttons) × Shippori Mincho B1 500 (body and captions). Body 15–16px, nothing under 12px
 - **Aesthetic**: Museum-grade gravity × scroll/hanging-axis layout × vertical-rl heavily used
-- **UX**: Tokonoma-style vertical-rl hero, four select works with full metadata, owner essay with red-seal sign-off, reservation-only contact
+- **UX**: Tokonoma-style hero (hanging scroll beside the headline, even at 360px), four select works with full metadata, owner essay with red-seal sign-off, reservation-only contact
+- **Buttons**: Gold hairline only, never filled; 16px and 14px text, both 48px high, square corners. Gold rises from the bottom on hover
+- **Menu**: Below 760px, a "メニュー" button unrolls a scroll of vertical links from the header (`popover`); from 760px the same list sits in the header
+- **Signature motion**: The hanging scroll unrolls once on load — the roller drops, overshoots slightly and settles, then the seal is pressed
 - **Texture**: Lacquer micro-grain (SVG turbulence with overlay)
 
 ## Tech Stack
@@ -73,16 +76,19 @@ vintage-sundries persona series — 1 of 4. Navigator: [design showroom](https:/
 
 | | |
 |---|---|
-| **ブランド** | 古美術 一徳（IKKOKU） |
+| **ブランド** | 古美術 一徳（ITTOKU） |
 | **ペルソナ** | kottou（骨董 ・ 古美術） |
 | **公開URL** | [design.vintage-sundries-kottou.riumu.net](https://design.vintage-sundries-kottou.riumu.net/) |
 
 ## デザインコンセプト
 
-- **カラー**: 漆黒 × 群青 × 渋金 × 白磁 × 朱印
-- **フォント**: Yuji Syuku（見出し ・ 縦書き）× Shippori Mincho B1（サブ）× Noto Serif JP（本文）
-- **世界観**: 美術館的格調 × 軸物 ・ 巻物UI × 縦書き多用
-- **UX**: 床の間風ヒーロー、逸品列伝4品（来歴 ・ 寸法 ・ 状態 ・ 箱 ・ 価格）、店主の鑑識観＋朱印、完全予約制
+- **カラー**: 漆黒 × 群青 × 渋金 × 白磁 × 朱印。渋金と朱は線・枠・印・大きな数字に使い、小さな字には明るめの金 `#c89c51`・灰 `#a89f94`・朱 `#de5a54` を使う
+- **フォント**: Yuji Syuku（見出し・縦書き・ボタン）× Shippori Mincho B1 500（本文・添え書き）。本文 15〜16px、いちばん小さい字も 12px
+- **世界観**: 美術館的格調 × 軸物・巻物UI × 縦書き多用
+- **UX**: 床の間風ヒーロー（360px でも主題の左に軸を掛ける）、逸品列伝4品（来歴・寸法・状態・箱・価格）、店主の鑑識観＋朱印、完全予約制
+- **ボタン**: 渋金の線だけで、塗らない。文字は 16px と 14px、高さはどちらも 48px、角は丸めない。触れると金が下から満ちる
+- **メニュー**: 760px 未満は「メニュー」で、縦書きのリンクが帯の下から巻き下りる（`popover`）。760px からは同じリストを帯に並べる
+- **その店らしい動き**: 開いたとき一度だけ、床の間の軸が巻き下りる。軸棒が少し行き過ぎて戻り、最後に印が押される
 - **テクスチャ**: 漆の微細グレイン（SVG feTurbulence × overlay）
 
 ## 技術

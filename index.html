@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>古美術 一徳 — IKKOKU｜江戸期の和骨董 ・ 染付 ・ 軸物</title>
+  <title>古美術　一徳 — ITTOKU｜江戸期の和骨董・染付・軸物</title>
   <meta name="description" content="江戸から明治の和骨董を扱う。古伊万里、染付、書画、刀装具。鑑識と来歴を厳しく見極めた逸品のみを置く小さな古美術店。" />
+  <meta name="theme-color" content="#0c0a08" />
+  <link rel="canonical" href="https://design.vintage-sundries-kottou.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a8302a' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23f4f0e6' stroke-width='1.4' d='M1.7 1.7h28.6v28.6H1.7z'/%3E%3Ctext x='16' y='24.6' font-size='22' text-anchor='middle' fill='%23f4f0e6' font-family='Yuji Syuku,serif'%3E%E5%BE%B3%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="古美術　一徳 — ITTOKU" />
+  <meta property="og:description" content="江戸から明治の和骨董を扱う、京都の小さな古美術店。鑑識と来歴を厳しく見極めた逸品のみを置く。" />
+  <meta property="og:url" content="https://design.vintage-sundries-kottou.riumu.net/" />
+  <meta property="og:image" content="https://design.vintage-sundries-kottou.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="古美術　一徳の表紙。床の間の掛け軸と「江戸より平成へ、手渡された逸品。」の見出し" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Serif+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&family=Yuji+Syuku&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :where(html,body){
@@ -16,14 +29,14 @@
       overflow-wrap:break-word;
       hanging-punctuation:allow-end;
     }
-    :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,a,span,small,strong,em,button){
-      line-break:strict;
-      word-break:auto-phrase;
-      overflow-wrap:break-word;
-    }
-    :where(h1,h2,h3,h4,[class*=title],[class*=brand],[class*=label],[class*=tag],[class*=kanban],[class*=seal]){text-wrap:balance}
-    :where(p,li,dd,figcaption,blockquote){text-wrap:pretty}
+    :where(h1,h2,h3){text-wrap:balance}
+    :where(p,dd){text-wrap:pretty}
+    main p{word-break:keep-all;overflow-wrap:anywhere}  /* 段落は文節（<wbr>）でだけ折る */
+    .ph{display:inline-block}        /* 折れてよい切れ目 */
+    .ma{margin-inline-end:.35em}     /* 語の間の空き（空白の文字では空けない） */
+    .tsuzuki{white-space:nowrap}     /* 記号をまたいで続ける語 */
     :root{
+      /* 飾り用：地・線・枠・印・大きな数字 */
       --shikkoku:#0c0a08;
       --kuro:#1a1612;
       --gunjo:#1f2e4a;
@@ -34,26 +47,43 @@
       --hakuji-uss:#d8d0c0;
       --shuin:#a8302a;
       --kobi:#6a4a30;
-      --hai:#7a7268;
+      --sen:rgba(184,138,58,.22);
+      /* 文字用：色相はそのまま、暗い地に対して 4.5:1 以上 */
+      --kin-moji:#c89c51;
+      --hai-moji:#a89f94;
+      --shu-moji:#de5a54;
       --font-yu:'Yuji Syuku','Shippori Mincho B1',serif;
       --font-shippori:'Shippori Mincho B1','Noto Serif JP',serif;
-      --font-honbun:'Noto Serif JP',serif;
+      /* 配置：帯の高さ・節の間隔・左右の余白（どの節も同じ線にそろえる） */
+      --bar:64px;
+      --sec:4.5rem;
+      --gutter:clamp(1.2rem,4vw,3.5rem);
+      --side:max(var(--gutter),calc((100% - 1120px)/2));
+      /* 動き：--bane は、ひもが引かれて弾んで戻るばね（減衰 15・振動 13）を写した曲線 */
+      --ease:cubic-bezier(.16,1,.3,1);
+      --bane:linear(0,.064,.209,.381,.548,.692,.807,.893,.953,.991,1.013,1.024,1.027,1.025,1.021,1.017,1.012,1.008,1.005,1.003,1.001,1);
+      /* 軸棒：左右の軸先と、間の棒。軸と開くメニューで使う */
+      --jikubou:
+        linear-gradient(var(--shibukin),var(--shibukin)) 0 100%/8px 14px,
+        linear-gradient(var(--shibukin),var(--shibukin)) 100% 100%/8px 14px,
+        linear-gradient(var(--shibukin-koi),var(--shibukin-koi)) 50% calc(100% - 3px)/calc(100% - 16px) 8px;
     }
-    html{scroll-behavior:smooth;background:var(--shikkoku)}
+    @media(min-width:760px){:root{--bar:80px;--sec:7rem}}
+    html{background:var(--shikkoku);scroll-padding-top:calc(var(--bar) + 8px)}
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
     body{
       background:var(--shikkoku);
       color:var(--hakuji);
-      font-family:var(--font-honbun);
-      font-weight:300;
+      font-family:var(--font-shippori);
+      font-weight:500;
       line-height:1.95;
-      letter-spacing:.06em;
-      overflow-x:hidden;
+      letter-spacing:.05em;
       min-height:100vh;
       background-image:
         radial-gradient(ellipse at top right,rgba(31,46,74,.25),transparent 50%),
         radial-gradient(ellipse at bottom left,rgba(106,74,48,.12),transparent 55%);
     }
-    /* 漆 ・ 微細な質感 */
+    /* 漆・微細な質感 */
     body::before{
       content:"";
       position:fixed;inset:0;pointer-events:none;
@@ -63,241 +93,380 @@
       z-index:1;
     }
     main,header,footer,section{position:relative;z-index:2}
+    main>section{padding-block:var(--sec);padding-inline:var(--side)}
+    main>section+section{border-top:1px solid var(--sen)}
+    h1,h2,h3{font-family:var(--font-yu);font-weight:400;color:var(--hakuji)}
     a{color:inherit;text-decoration:none}
+    a,button{-webkit-tap-highlight-color:rgba(184,138,58,.25)}
+    :focus-visible{outline:2px solid var(--kin-moji);outline-offset:4px}
+    .skip{
+      position:fixed;top:8px;left:var(--gutter);z-index:60;
+      display:inline-flex;align-items:center;
+      min-height:48px;padding:0 1.25rem;
+      background:var(--hakuji);color:var(--shikkoku);
+      translate:0 -200%;transition:translate .2s var(--ease);
+    }
+    .skip:focus{translate:0 0}
+
+    /* ─── ボタン（標準・小の 2 つ。線だけの枠に、触れると金が下から満ちる） ─── */
+    .btn,.menu-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+      min-height:48px;
+      font:400 1rem/1.2 var(--font-yu);
+      letter-spacing:.16em;
+      white-space:nowrap;
+      color:var(--kin-moji);
+      border:1px solid var(--shibukin);
+      border-radius:0;
+      background:linear-gradient(var(--shibukin),var(--shibukin)) 0 100%/100% 0 no-repeat;
+      cursor:pointer;
+      transition:background-size .3s var(--ease),color .2s,scale .1s;
+    }
+    .btn{padding:0 1.5rem}
+    .menu-btn{padding:0 .7rem;font-size:.875rem;letter-spacing:.08em}
+    @media(hover:hover){
+      .btn:hover,.menu-btn:hover{background-size:100% 100%;color:var(--shikkoku)}
+    }
+    .btn:active,.menu-btn:active{scale:.97}
 
     /* ─── 上部 ─── */
     header{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:1.6rem clamp(1.2rem,4vw,3.5rem);
-      gap:1rem;
-      border-bottom:1px solid rgba(184,138,58,.22);
+      gap:.5rem;
+      min-height:var(--bar);
+      padding-inline:var(--side);
+      border-bottom:1px solid var(--sen);
       position:sticky;top:0;z-index:50;
-      background:rgba(12,10,8,.92);
-      backdrop-filter:blur(8px);
+      background:rgba(12,10,8,.97);
     }
     .brand{
       display:flex;
       align-items:center;
-      gap:.9rem;
+      gap:.6rem;
+      min-height:48px;
     }
     .brand .seal{
-      display:inline-block;
+      flex:none;
+      display:grid;place-items:center;
       width:2.2rem;height:2.2rem;
       background:var(--shuin);
       color:var(--hakuji);
       font-family:var(--font-yu);
-      font-size:.9rem;
-      font-weight:700;
-      display:flex;align-items:center;justify-content:center;
+      font-size:1.1rem;
+      line-height:1;
       letter-spacing:0;
       box-shadow:inset 0 0 0 1.5px var(--hakuji);
+      transition:rotate .35s var(--ease),scale .1s;
     }
+    .brand:hover .seal{rotate:-5deg}
+    .brand:active .seal{scale:.9}
     .brand-name{
       font-family:var(--font-yu);
-      font-size:clamp(1.15rem,2vw,1.45rem);
-      letter-spacing:.4em;
-      color:var(--hakuji);
-      line-height:1;
+      font-size:1.15rem;
+      letter-spacing:.24em;
+      line-height:1.1;
+      white-space:nowrap;
     }
     .brand-name small{
       display:block;
-      font-family:var(--font-shippori);
-      font-size:.5em;
-      letter-spacing:.5em;
-      color:var(--shibukin);
-      font-weight:500;
-      margin-top:.7em;
+      font:500 .75rem/1 var(--font-shippori);
+      letter-spacing:.24em;
+      color:var(--kin-moji);
+      margin-top:.5em;
     }
-    nav ul{list-style:none;display:flex;gap:clamp(1rem,2.2vw,2.2rem);font-family:var(--font-shippori);font-size:.82rem;letter-spacing:.35em;color:var(--hakuji-uss)}
-    nav a{position:relative}
-    nav a::before{
-      content:"";position:absolute;left:50%;bottom:-.4em;
-      width:0;height:1px;background:var(--shibukin);transition:width .5s;
+    .brand-name .hiro{display:none}
+    .links{list-style:none}
+
+    /* 狭い画面：帯の下から、軸を解くように巻き下ろすメニュー。
+       板を上へ・中の字を下へ、同じ速さでずらすと、字は止まったまま軸棒だけが下りて見える */
+    @media(max-width:759.98px){
+      .menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+      .menu-btn path{transform-box:fill-box;transform-origin:center;transition:translate .3s var(--ease),rotate .3s var(--ease)}
+      .site-nav:has(:popover-open) path:first-child{translate:0 3px;rotate:45deg}
+      .site-nav:has(:popover-open) path:last-child{translate:0 -3px;rotate:-45deg}
+      #site-menu{
+        position:fixed;inset:var(--bar) .5rem auto;
+        width:auto;
+        flex-direction:row-reverse;
+        padding:0 8px 7px;
+        border:0;
+        overflow:clip;
+        color:var(--hakuji);
+        background:linear-gradient(var(--kuro),#15120e) 50% 0/calc(100% - 16px) calc(100% - 7px) no-repeat;
+        translate:0 -100%;
+        clip-path:inset(100% 0 0);
+        transition-property:translate,clip-path,display,overlay;
+        transition-duration:.38s;
+        transition-timing-function:var(--ease);
+        transition-behavior:allow-discrete;
+      }
+      #site-menu::after{
+        content:"";
+        position:absolute;inset:auto 0 0;
+        height:14px;
+        background:var(--jikubou);
+        background-repeat:no-repeat;
+      }
+      #site-menu li{
+        flex:1;
+        border-right:1px solid rgba(184,138,58,.34);
+        translate:0 calc(100% + 7px);
+        transition:translate .38s var(--ease);
+      }
+      #site-menu li:last-child{border-inline:1px solid rgba(184,138,58,.34)}
+      #site-menu:popover-open{display:flex;translate:0 0;clip-path:inset(0)}
+      #site-menu:popover-open li{translate:0 0}
+      @starting-style{
+        #site-menu:popover-open{translate:0 -100%;clip-path:inset(100% 0 0)}
+        #site-menu:popover-open li{translate:0 calc(100% + 7px)}
+      }
+      #site-menu::backdrop{
+        inset:var(--bar) 0 0;
+        background:rgba(12,10,8,.7);
+        opacity:0;
+        transition-property:opacity,display,overlay;
+        transition-duration:.38s;
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open::backdrop{opacity:1}
+      @starting-style{#site-menu:popover-open::backdrop{opacity:0}}
+      #site-menu a{
+        display:flex;align-items:center;
+        width:100%;height:11.5rem;
+        padding-top:1.75rem;
+        writing-mode:vertical-rl;
+        font:400 1.35rem/1 var(--font-yu);
+        letter-spacing:.32em;
+        outline-offset:-7px;
+        transition:background-color .2s,color .2s;
+      }
+      #site-menu a:is(:hover,:active){background-color:rgba(184,138,58,.16);color:var(--kin-moji)}
+      #site-menu a:active{transition-duration:.08s}
+      #site-menu a::after{content:none}
     }
-    nav a:hover{color:var(--shibukin)}
-    nav a:hover::before{width:100%;left:0}
+    @media(min-width:760px){
+      .brand{gap:.9rem}
+      .brand-name{font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:.36em}
+      .brand-name small{letter-spacing:.42em}
+      .brand-name .hiro{display:inline}
+      .menu-btn{display:none}
+      #site-menu{
+        position:static;
+        display:flex;gap:clamp(1rem,2.2vw,2.2rem);
+        width:auto;border:0;overflow:visible;
+        background:none;color:var(--hakuji-uss);
+      }
+      #site-menu a{font-size:.9rem;letter-spacing:.3em}
+    }
+    /* 横に並ぶリンク（上部・足元）：下線が真ん中から伸びる */
+    .links a{position:relative;display:inline-flex;align-items:center;min-height:44px;transition:color .25s,scale .1s}
+    .links a::after{
+      content:"";
+      position:absolute;inset:auto .3em .5rem 0;
+      height:1px;
+      background:var(--shibukin);
+      scale:0 1;
+      transition:scale .35s var(--ease);
+    }
+    .links a:hover{color:var(--kin-moji)}
+    .links a:is(:hover,:active)::after{scale:1 1}
+    .links a:active{scale:.96}
 
     /* ─── 床の間ヒーロー ─── */
     .tokonoma{
-      padding:clamp(4rem,9vw,8rem) clamp(1.2rem,4vw,3.5rem) clamp(3rem,6vw,5rem);
-      position:relative;
-      min-height:80svh;
       display:grid;
-      grid-template-columns:1fr;
-      gap:clamp(2rem,5vw,4rem);
-      align-items:center;
+      grid-template:
+        "jiku dai" auto
+        "jiku shirube" 1fr
+        "koto koto" auto
+        "fuda fuda" auto / auto minmax(0,1fr);
+      gap:1.1rem clamp(1rem,4.6vw,2.5rem);
+      padding-top:2.6rem;
     }
-    @media(min-width:880px){
-      .tokonoma{grid-template-columns:.45fr 1fr;gap:clamp(2rem,5vw,5rem)}
-    }
-    /* 軸 — 縦書きタイトル */
+    /* 軸 — 縦書き。開いたときに一度だけ巻き下り、軸棒が弾んで止まり、印が押される */
     .jiku{
+      grid-area:jiku;
       position:relative;
-      padding:1.2rem 1.1rem;
-      background:linear-gradient(to bottom,rgba(244,240,230,.04),rgba(244,240,230,.07));
+      align-self:start;
       border-top:8px solid var(--shibukin-koi);
-      border-bottom:8px solid var(--shibukin-koi);
-      display:inline-flex;
-      justify-content:center;
-      align-self:center;
-      justify-self:center;
-      margin-inline:auto;
     }
-    .jiku::before,.jiku::after{
+    .jiku::before{
       content:"";
-      position:absolute;left:50%;
+      position:absolute;left:50%;top:-22px;
       width:30px;height:14px;
       background:var(--shibukin);
-      transform:translateX(-50%);
+      border-radius:4px 4px 0 0;
+      translate:-50% 0;
     }
-    .jiku::before{top:-22px;border-radius:0 0 4px 4px}
-    .jiku::after{bottom:-22px;border-radius:4px 4px 0 0}
+    .jiku::after{
+      content:"";
+      position:absolute;inset:0 -8px -11px;
+      background:var(--jikubou);
+      background-repeat:no-repeat;
+      animation:orosu 1.7s .25s var(--bane) both;
+    }
     .jiku-text{
+      display:block;
+      width:4.6em;
+      padding:.8em .55em;
       writing-mode:vertical-rl;
-      font-family:var(--font-yu);
-      font-size:clamp(1.5rem,2.6vw,2rem);
-      letter-spacing:.5em;
-      color:var(--hakuji);
-      line-height:1.9;
-      padding:.4rem;
+      font:400 clamp(1.15rem,5.9vw,1.7rem)/1.75 var(--font-yu);
+      letter-spacing:.3em;
+      background:linear-gradient(to bottom,rgba(244,240,230,.05),rgba(244,240,230,.08));
+      box-shadow:0 14px 0 rgba(244,240,230,.08);  /* 弾んで行き過ぎた分の紙。ふだんは clip-path の外 */
+      clip-path:inset(0);
+      animation:hiraku 1.7s .25s var(--bane) both;
     }
-    .jiku-text .seal-red{
-      display:inline-block;
-      color:var(--shuin);
-      font-size:.9em;
-      margin-top:.6em;
-    }
-    .jiku-text .stamp{
+    @keyframes hiraku{from{clip-path:inset(0 0 100%)}}
+    @keyframes orosu{from{translate:0 calc(-100% + 11px)}}
+    @keyframes osu{from{opacity:0;scale:1.5}}
+    .gyou{display:block;white-space:nowrap}
+    .stamp{
       display:inline-block;
       writing-mode:horizontal-tb;
       width:1.5em;height:1.5em;
+      margin-top:.5em;
       background:var(--shuin);
       color:var(--hakuji);
-      font-family:var(--font-yu);
-      font-size:.5em;
+      font-size:.6em;
       line-height:1.5em;
       text-align:center;
       letter-spacing:0;
-      margin-top:.8em;
-      transform:rotate(-3deg);
+      rotate:-3deg;
+      animation:osu .35s 1.35s var(--ease) both;
     }
 
-    .toko-body h1{
-      font-family:var(--font-yu);
-      font-weight:400;
-      font-size:clamp(2.2rem,5.5vw,4.4rem);
+    .tokonoma h1{
+      grid-area:dai;
+      font-size:clamp(1.75rem,9.3vw,2.75rem);
       line-height:1.35;
-      letter-spacing:.1em;
-      color:var(--hakuji);
-      margin-bottom:1.5rem;
+      letter-spacing:.06em;
     }
-    .toko-body h1 .gold{
+    .tokonoma h1 .gold{
       background:linear-gradient(120deg,var(--shibukin-koi),var(--shibukin) 50%,var(--shibukin-koi));
       -webkit-background-clip:text;background-clip:text;color:transparent;
     }
-    .toko-body h1 small{
+    .tokonoma h1 small{
       display:block;
-      font-family:var(--font-shippori);
-      font-size:.25em;
-      letter-spacing:.55em;
-      color:var(--shibukin);
-      font-weight:500;
-      margin-top:1.5em;
+      font:500 .75rem/1.6 var(--font-shippori);
+      letter-spacing:.06em;
+      color:var(--kin-moji);
+      margin-top:1em;
     }
-    .toko-body p{
-      font-family:var(--font-shippori);
-      font-size:clamp(.95rem,1.3vw,1.05rem);
-      line-height:2.1;
+    .tokonoma .btn{grid-area:shirube;justify-self:start;align-self:start}
+    .koto{
+      grid-area:koto;
+      margin-top:.6rem;
       color:var(--hakuji-uss);
       max-width:42em;
-      font-weight:400;
     }
-    .toko-body .meta{
-      display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;
-      margin-top:2.5rem;
-      padding-top:1.5rem;
-      border-top:1px solid rgba(184,138,58,.2);
-      font-family:var(--font-shippori);
-      font-size:.78rem;
-      letter-spacing:.35em;
-      color:var(--hai);
+    .fuda{
+      grid-area:fuda;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:.9rem 1.25rem;
+      margin-top:.6rem;
+      padding-top:1.4rem;
+      border-top:1px solid var(--sen);
+      font-size:.9375rem;
+      line-height:1.7;
     }
-    .toko-body .meta b{color:var(--shibukin);font-weight:500;letter-spacing:.2em;margin-left:.8em}
+    .fuda dt{font-size:.8125rem;letter-spacing:.2em;color:var(--hai-moji)}
+    .fuda dd{color:var(--kin-moji)}
+    @media(min-width:600px){
+      .tokonoma{
+        grid-template:
+          "jiku dai" auto
+          "jiku koto" auto
+          "jiku shirube" auto
+          "jiku fuda" 1fr / auto minmax(0,1fr);
+        gap:1.5rem clamp(2rem,5vw,4rem);
+        padding-top:3.6rem;
+      }
+      .koto{margin-top:0}
+      .tokonoma h1 small{letter-spacing:.2em}
+    }
+    @media(min-width:880px){
+      .tokonoma{
+        grid-template-rows:repeat(4,auto);
+        grid-template-columns:minmax(0,.42fr) minmax(0,1fr);
+        align-content:center;
+        min-height:80svh;
+        padding-top:5rem;
+        padding-bottom:6rem;
+      }
+      .jiku{justify-self:center;align-self:center}
+      .jiku-text{font-size:clamp(1.75rem,3.2vw,2.6rem)}
+      .tokonoma h1{font-size:clamp(2.9rem,5.5vw,4.4rem);letter-spacing:.1em}
+      .tokonoma h1 small{font-size:.9rem;letter-spacing:.34em;margin-top:1.5em}
+      .koto{font-size:1.05rem;line-height:2.1}
+      .tokonoma .btn{margin-top:.5rem}
+      .fuda{margin-top:1rem;padding-top:1.5rem}
+    }
+    @media(min-width:1180px){
+      .fuda{display:flex;gap:2.5rem;font-size:.875rem}
+      .fuda div{display:flex;align-items:baseline;gap:.8em}
+      .fuda dt{letter-spacing:.3em}
+      .fuda dd{letter-spacing:.12em}
+    }
 
     /* ─── 章 ─── */
     .shou{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3.5rem) clamp(2rem,3vw,3rem);
-      display:flex;
-      align-items:flex-end;
-      gap:clamp(1rem,3vw,2.5rem);
-      flex-wrap:wrap;
-      border-top:1px solid rgba(184,138,58,.18);
+      --aki:clamp(1rem,2.4vw,1.75rem);
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      column-gap:var(--aki);
+      margin-bottom:clamp(2.25rem,4vw,3.5rem);
     }
     .shou .no{
+      display:grid;place-items:center;
+      padding-right:var(--aki);
+      border-right:1px solid rgba(184,138,58,.5);
       font-family:var(--font-yu);
-      font-size:clamp(2.5rem,4.5vw,3.6rem);
+      font-size:clamp(2.4rem,4.5vw,3.6rem);
+      line-height:1;
+      letter-spacing:0;
       color:var(--shibukin);
-      line-height:.9;
-      writing-mode:horizontal-tb;
-      letter-spacing:.05em;
-      position:relative;
-      padding-right:1.5rem;
-    }
-    .shou .no::after{
-      content:"";
-      position:absolute;bottom:.3em;right:0;
-      width:1px;height:1.5em;background:var(--shibukin);
-      opacity:.5;
     }
     .shou h2{
-      font-family:var(--font-yu);
-      font-weight:400;
       font-size:clamp(1.7rem,3vw,2.4rem);
       letter-spacing:.18em;
       line-height:1.3;
-      color:var(--hakuji);
     }
     .shou h2 small{
       display:block;
-      font-family:var(--font-shippori);
-      font-size:.42em;
-      letter-spacing:.45em;
-      color:var(--shibukin);
-      font-weight:500;
-      margin-top:.8em;
+      font:500 max(.75rem,.38em)/1.6 var(--font-shippori);
+      letter-spacing:.1em;
+      color:var(--kin-moji);
+      margin-top:.5em;
     }
     .shou .right{
-      margin-left:auto;
-      font-family:var(--font-shippori);
-      font-size:.78rem;
-      letter-spacing:.4em;
-      color:var(--hai);
-      text-align:right;
-      align-self:flex-end;
-      padding-bottom:.5em;
+      grid-column:2;
+      margin-top:.75rem;
+      font-size:.8125rem;
+      letter-spacing:.2em;
+      color:var(--hai-moji);
+    }
+    @media(min-width:760px){
+      .shou{grid-template-columns:auto minmax(0,1fr) auto}
+      .shou h2 small{letter-spacing:.36em}
+      .shou .right{grid-column:3;align-self:end;margin:0;letter-spacing:.3em}
     }
 
     /* ─── 逸品列伝（商品） ─── */
-    .ippin{
-      padding:0 clamp(1.2rem,4vw,3.5rem) clamp(4rem,6vw,5rem);
-      display:grid;
-      grid-template-columns:1fr;
-      gap:clamp(3rem,5vw,4rem);
-    }
-    @media(min-width:780px){.ippin{grid-template-columns:repeat(2,1fr)}}
+    .ippin{display:grid;gap:3rem}
     .hin{
       display:grid;
-      grid-template-columns:1fr;
       gap:1.5rem;
-      padding-bottom:2.5rem;
-      border-bottom:1px solid rgba(184,138,58,.18);
+      padding-bottom:3rem;
+      border-bottom:1px solid var(--sen);
     }
-    @media(min-width:600px){.hin{grid-template-columns:auto 1fr;gap:2rem}}
+    .hin:last-child{padding-bottom:0;border-bottom:0}
     .hin-frame{
-      width:clamp(180px,30vw,240px);
-      aspect-ratio:3/4;
+      width:100%;
+      aspect-ratio:4/3;
       background:linear-gradient(180deg,#0f0d0a,#1a1612);
       border:1px solid var(--shibukin-koi);
       display:flex;
@@ -314,17 +483,14 @@
       border:1px solid rgba(184,138,58,.25);
       pointer-events:none;
     }
-    .hin svg.hin-img{width:75%;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
-    .hin-cap{
-      display:flex;flex-direction:column;
-      justify-content:space-between;
-    }
+    .hin-img{width:auto;height:86%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+    .hin-cap{display:flex;flex-direction:column;min-width:0}
     .hin-kigou{
       font-family:var(--font-yu);
-      font-size:.85rem;
+      font-size:.95rem;
       letter-spacing:.4em;
-      color:var(--shuin);
-      margin-bottom:.6rem;
+      color:var(--shu-moji);
+      margin-bottom:.4rem;
       display:flex;
       align-items:center;
       gap:.6rem;
@@ -333,223 +499,184 @@
       content:"";width:1.6em;height:1px;background:var(--shuin);
     }
     .hin h3{
-      font-family:var(--font-yu);
-      font-weight:400;
-      font-size:clamp(1.2rem,2vw,1.55rem);
+      font-size:clamp(1.35rem,2vw,1.55rem);
       line-height:1.5;
       letter-spacing:.1em;
-      margin-bottom:.5rem;
-      color:var(--hakuji);
+      margin-bottom:.9rem;
     }
     .hin h3 small{
       display:block;
-      font-family:var(--font-shippori);
-      font-size:.55em;
-      letter-spacing:.4em;
-      color:var(--shibukin);
-      font-weight:400;
-      margin-top:.5em;
+      font:500 .75rem/1.6 var(--font-shippori);
+      letter-spacing:.16em;
+      color:var(--kin-moji);
+      margin-top:.35em;
     }
     .hin-jidai{
-      display:inline-block;
+      align-self:flex-start;
       font-family:var(--font-yu);
-      font-size:.78rem;
-      letter-spacing:.35em;
-      padding:.3em .9em;
+      font-size:.875rem;
+      line-height:1.7;
+      letter-spacing:.2em;
+      padding:.2em .7em .2em .9em;
       border:1px solid var(--shibukin);
-      color:var(--shibukin);
-      margin-bottom:1.2rem;
+      color:var(--kin-moji);
+      margin-bottom:1rem;
     }
     .hin p{
-      font-family:var(--font-shippori);
-      font-size:.88rem;
-      line-height:1.95;
+      font-size:.9375rem;
       color:var(--hakuji-uss);
-      font-weight:400;
-      max-width:32em;
+      max-width:38em;
     }
     .hin-meta{
       display:grid;
       grid-template-columns:auto 1fr;
-      gap:.4rem 1.2rem;
-      margin-top:1.2rem;
+      gap:.35rem 1.2rem;
+      align-items:baseline;
+      margin:1.2rem 0 1.5rem;
       padding-top:1rem;
-      border-top:1px dashed rgba(184,138,58,.25);
-      font-family:var(--font-shippori);
-      font-size:.78rem;
-      letter-spacing:.15em;
+      border-top:1px dashed rgba(184,138,58,.3);
+      font-size:.9375rem;
+      line-height:1.8;
     }
-    .hin-meta dt{color:var(--hai);letter-spacing:.3em;font-size:.72rem}
-    .hin-meta dd{color:var(--hakuji)}
-    .hin .nedan{
-      font-family:var(--font-yu);
-      font-size:1.3rem;
-      letter-spacing:.05em;
-      color:var(--shibukin);
-      margin-top:1.5rem;
+    .hin-meta dt{color:var(--hai-moji);letter-spacing:.2em;font-size:.8125rem}
+    .nedan{
+      margin-top:auto;
       padding:.4em 0;
       border-top:1px solid var(--shibukin);
       border-bottom:1px solid var(--shibukin);
       display:flex;
       justify-content:space-between;
       align-items:baseline;
+      font-family:var(--font-yu);
+      font-size:1.4rem;
+      color:var(--kin-moji);
     }
-    .hin .nedan small{
-      font-family:var(--font-shippori);
-      font-size:.55em;
-      letter-spacing:.3em;
-      color:var(--hai);
+    .nedan small{
+      font:500 .8125rem/1.6 var(--font-shippori);
+      letter-spacing:.16em;
+      color:var(--hai-moji);
+    }
+    @media(min-width:600px){
+      .hin{grid-template-columns:clamp(200px,30vw,240px) minmax(0,1fr);gap:2rem}
+      .hin-frame{aspect-ratio:3/4;align-self:start}
+      .hin-img{width:75%;height:auto}
+    }
+    @media(min-width:1080px){
+      .ippin{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem 3.5rem}
+      .hin{grid-template-columns:clamp(180px,17vw,220px) minmax(0,1fr);gap:1.75rem;padding-bottom:4rem}
+      .hin:nth-last-child(-n+2){padding-bottom:0;border-bottom:0}
     }
 
     /* ─── 鑑識の言 ─── */
-    .kanshiki{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3.5rem);
-      background:linear-gradient(180deg,transparent,rgba(31,46,74,.15));
-      position:relative;
-    }
-    .kanshiki-wrap{
-      max-width:920px;margin:0 auto;
-      display:grid;
-      grid-template-columns:1fr;
-      gap:clamp(2rem,4vw,3rem);
-      align-items:start;
-    }
-    @media(min-width:780px){.kanshiki-wrap{grid-template-columns:.4fr .6fr}}
+    .kanshiki{background:linear-gradient(180deg,transparent,rgba(31,46,74,.15))}
+    .kanshiki-wrap{display:grid;gap:2.75rem}
     .kan-tate{
+      justify-self:center;align-self:start;
       writing-mode:vertical-rl;
       font-family:var(--font-yu);
-      font-size:clamp(1.4rem,2.2vw,1.85rem);
-      line-height:2.3;
-      letter-spacing:.45em;
+      font-size:clamp(1.4rem,2.3vw,1.9rem);
+      line-height:2;
+      letter-spacing:.35em;
       color:var(--shibukin);
-      margin:0 auto;
-      max-height:clamp(340px,42vw,500px);
     }
+    .kan-tate .gyou+.gyou{padding-top:2.7em}  /* 二字下げ。二行の下端がそろう */
     .kan-tate .em{color:var(--hakuji)}
     .kan-body p{
-      font-family:var(--font-shippori);
-      font-size:1rem;
       line-height:2.1;
       color:var(--hakuji-uss);
       margin-bottom:1.2rem;
-      font-weight:400;
     }
-    .kan-body p .em{color:var(--shibukin)}
-    .kan-body p:first-letter{
-      font-family:var(--font-yu);
-      font-size:2.2em;
+    .kan-body p .em{color:var(--kin-moji)}
+    /* 頭の一字は、ちょうど二行ぶんの高さ */
+    .kan-body p:not(.sign)::first-letter{
       float:left;
-      line-height:1;
-      padding:.05em .15em 0 0;
+      font:400 3.1em/1.35 var(--font-yu);
+      padding-right:.12em;
       color:var(--shibukin);
     }
     .kan-body .sign{
       text-align:right;
       font-family:var(--font-yu);
-      font-size:.95rem;
-      letter-spacing:.4em;
-      color:var(--shibukin);
-      margin-top:2rem;
+      letter-spacing:.3em;
+      color:var(--kin-moji);
+      margin:2rem 0 0;
       padding-top:1.5rem;
-      border-top:1px solid rgba(184,138,58,.25);
+      border-top:1px solid var(--sen);
     }
     .kan-body .sign::after{
       content:"印";
       display:inline-block;
-      width:1.6em;height:1.6em;
-      line-height:1.6em;
+      width:1.7em;height:1.7em;
+      line-height:1.7em;
       text-align:center;
       background:var(--shuin);
       color:var(--hakuji);
-      font-size:.7em;
-      margin-left:1em;
+      font-size:.8em;
+      margin-left:.8em;
       letter-spacing:0;
-      transform:translateY(-.2em);
       box-shadow:inset 0 0 0 1px var(--hakuji);
+    }
+    @media(min-width:760px){
+      .kanshiki-wrap{grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);gap:3rem}
     }
 
     /* ─── 来歴 ─── */
-    .raireki{
-      padding:clamp(4rem,6vw,5rem) clamp(1.2rem,4vw,3.5rem) clamp(2rem,4vw,3rem);
-    }
     .nenpyou{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:0;
+      --jiku-x:.3rem;
       position:relative;
-      max-width:920px;
-      margin:0 auto;
     }
     .nenpyou::before{
       content:"";
       position:absolute;
-      left:clamp(5rem,8vw,8rem);top:0;bottom:0;
+      left:var(--jiku-x);top:0;bottom:0;
       width:1px;
-      background:linear-gradient(180deg,transparent,var(--shibukin) 12%,var(--shibukin) 88%,transparent);
+      background:linear-gradient(180deg,transparent,var(--shibukin) 8%,var(--shibukin) 92%,transparent);
     }
     .nen{
       position:relative;
-      padding:1.5rem 0 1.5rem clamp(7rem,11vw,11rem);
-      border-bottom:1px solid rgba(184,138,58,.12);
+      padding:1.4rem 0 1.4rem 1.9rem;
     }
-    .nen:last-child{border-bottom:none}
-    .nen .toshi{
-      position:absolute;
-      left:0;top:1.5rem;
-      width:clamp(5rem,8vw,8rem);
-      font-family:var(--font-yu);
-      font-size:clamp(.9rem,1.3vw,1.05rem);
-      letter-spacing:.25em;
-      color:var(--shibukin);
-      text-align:right;
-      padding-right:1.5rem;
-      writing-mode:horizontal-tb;
-    }
+    .nen+.nen{border-top:1px solid rgba(184,138,58,.12)}
     .nen::before{
       content:"";
       position:absolute;
-      left:clamp(4.7rem,7.7vw,7.7rem);top:1.95rem;
+      left:calc(var(--jiku-x) - .3rem + .5px);top:2.05rem;
       width:.6rem;height:.6rem;
       background:var(--shibukin);
-      transform:rotate(45deg);
+      rotate:45deg;
     }
-    .nen h4{
+    .toshi{
       font-family:var(--font-yu);
-      font-weight:400;
-      font-size:1.05rem;
+      font-size:1rem;
       letter-spacing:.15em;
-      margin-bottom:.4rem;
-      color:var(--hakuji);
+      color:var(--kin-moji);
+      white-space:nowrap;
+    }
+    .nen h3{
+      font-size:1.15rem;
+      line-height:1.7;
+      letter-spacing:.12em;
+      margin-bottom:.3rem;
     }
     .nen p{
-      font-family:var(--font-shippori);
-      font-size:.88rem;
-      line-height:1.95;
+      font-size:.9375rem;
       color:var(--hakuji-uss);
-      font-weight:400;
+    }
+    @media(min-width:760px){
+      .nenpyou{--jiku-x:6.75rem}
+      .nen{padding:1.6rem 0 1.6rem calc(var(--jiku-x) + 2.5rem)}
+      .nen::before{top:2.3rem}
+      .toshi{position:absolute;left:0;top:1.6rem}
     }
 
     /* ─── 主人 ─── */
-    .shujin{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3.5rem);
-      background:linear-gradient(180deg,rgba(12,10,8,1),rgba(31,46,74,.4),rgba(12,10,8,1));
-      border-top:1px solid rgba(184,138,58,.2);
-      border-bottom:1px solid rgba(184,138,58,.2);
-    }
-    .shujin-wrap{
-      max-width:920px;margin:0 auto;
-      display:grid;
-      grid-template-columns:1fr;
-      gap:clamp(2rem,4vw,3rem);
-      align-items:center;
-    }
-    @media(min-width:780px){.shujin-wrap{grid-template-columns:auto 1fr}}
+    .shujin{background:linear-gradient(180deg,rgba(12,10,8,1),rgba(31,46,74,.4),rgba(12,10,8,1))}
+    .shujin-wrap{display:grid;gap:2rem}
     .shujin-port{
-      width:clamp(160px,22vw,220px);
-      aspect-ratio:3/4;
+      width:100%;
+      aspect-ratio:1;
       background:linear-gradient(180deg,var(--gunjo),var(--kuro));
       border:1px solid var(--shibukin);
-      display:flex;align-items:center;justify-content:center;
       position:relative;
       box-shadow:0 12px 30px rgba(0,0,0,.5);
     }
@@ -560,153 +687,150 @@
       background:var(--shuin);
       color:var(--hakuji);
       font-family:var(--font-yu);
-      font-size:1.05rem;
+      font-size:1.2rem;
+      letter-spacing:0;
       display:flex;align-items:center;justify-content:center;
       box-shadow:inset 0 0 0 1.5px var(--hakuji);
     }
-    .shujin-port svg{width:60%;height:auto;opacity:.85}
+    .shujin-port svg{display:block;width:100%;height:100%}
     .shujin h3{
-      font-family:var(--font-yu);
-      font-weight:400;
       font-size:clamp(1.6rem,2.5vw,2.1rem);
+      line-height:1.5;
       letter-spacing:.2em;
-      margin-bottom:.4rem;
-      color:var(--hakuji);
     }
     .shujin h3 small{
       display:block;
-      font-family:var(--font-shippori);
-      font-size:.45em;
-      letter-spacing:.4em;
-      color:var(--shibukin);
-      font-weight:400;
-      margin-top:.6em;
+      font:500 .8125rem/1.6 var(--font-shippori);
+      letter-spacing:.24em;
+      color:var(--kin-moji);
+      margin-top:.4em;
     }
-    .shujin .kunkou{
-      display:flex;flex-wrap:wrap;gap:.8rem;
-      margin:1.5rem 0;
+    .kunkou{
+      display:flex;flex-wrap:wrap;gap:.6rem;
+      margin:1.4rem 0;
     }
-    .shujin .kunkou span{
-      font-family:var(--font-shippori);
-      font-size:.78rem;
-      letter-spacing:.2em;
-      padding:.3em .9em;
+    .kunkou span{
+      font-size:.8125rem;
+      line-height:1.7;
+      letter-spacing:.12em;
+      padding:.25em .8em;
       border:1px solid var(--shibukin-koi);
-      color:var(--shibukin);
+      color:var(--kin-moji);
     }
     .shujin p{
-      font-family:var(--font-shippori);
-      font-size:.95rem;
       line-height:2.05;
       color:var(--hakuji-uss);
-      font-weight:400;
+      max-width:46em;
+    }
+    .shujin p+p{margin-top:1rem}
+    @media(min-width:600px){
+      .shujin-wrap{grid-template-columns:auto minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start}
+      .shujin-port{width:clamp(180px,22vw,240px);aspect-ratio:3/4}
     }
 
     /* ─── 来店 ─── */
     .annai{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3.5rem);
       display:grid;
-      grid-template-columns:1fr;
-      gap:clamp(2rem,4vw,3.5rem);
-      max-width:1200px;
-      margin:0 auto;
+      gap:3.5rem clamp(2rem,4vw,3.5rem);
     }
-    @media(min-width:780px){.annai{grid-template-columns:1fr 1fr}}
-    .annai h3{
-      font-family:var(--font-yu);
-      font-weight:400;
+    @media(min-width:760px){.annai{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .annai h2{
       font-size:clamp(1.5rem,2.5vw,2rem);
+      line-height:1.5;
       letter-spacing:.2em;
-      margin-bottom:2rem;
-      color:var(--hakuji);
-      padding-bottom:1rem;
+      margin-bottom:1.75rem;
+      padding-bottom:.9rem;
       border-bottom:1px solid var(--shibukin);
     }
     .annai dl{
       display:grid;
-      grid-template-columns:auto 1fr;
-      gap:1rem 2rem;
-      font-family:var(--font-shippori);
-      font-size:.95rem;
+      grid-template-columns:auto minmax(0,1fr);
+      gap:.8rem .9rem;
       line-height:1.9;
     }
     .annai dt{
       font-family:var(--font-yu);
-      color:var(--shibukin);
-      letter-spacing:.4em;
+      font-size:.9rem;
+      line-height:calc(1.9/.9);
+      color:var(--kin-moji);
+      letter-spacing:.14em;
       white-space:nowrap;
-      font-size:.85rem;
-      padding-right:1.5rem;
-      border-right:1px solid rgba(184,138,58,.3);
-      align-self:center;
+      padding-right:.7rem;
+      border-right:1px solid rgba(184,138,58,.34);
     }
-    .annai dd{color:var(--hakuji-uss);font-weight:400}
+    .annai dd{color:var(--hakuji-uss);letter-spacing:.02em}
+    /* 「来店予約のお問い合わせ」を押すと、ここへ来て電話の行が一度だけ灯る */
+    #denwa{scroll-margin-top:16rem}
+    #denwa:target,#denwa:target+dd{animation:tomosu 2.4s ease-in-out}
+    @keyframes tomosu{0%,45%{background-color:rgba(184,138,58,.3);box-shadow:0 0 0 .3rem rgba(184,138,58,.3)}}
     .yotei p{
-      font-family:var(--font-shippori);
-      font-size:.95rem;
       line-height:2.05;
       color:var(--hakuji-uss);
       margin-bottom:1.2rem;
-      font-weight:400;
     }
-    .yotei .pred{
-      display:inline-block;
-      font-family:var(--font-yu);
-      font-size:.9rem;
-      letter-spacing:.3em;
-      padding:.6em 1.4em;
-      background:transparent;
-      color:var(--shibukin);
-      border:1px solid var(--shibukin);
-      margin-top:1rem;
-      transition:background .4s,color .4s;
+    .yotei .btn{margin-top:.6rem}
+    @media(min-width:760px){
+      .annai dl{gap:.9rem 1.5rem}
+      .annai dt{letter-spacing:.3em;padding-right:1.2rem}
+      .annai dd{letter-spacing:.05em}
     }
-    .yotei .pred:hover{background:var(--shibukin);color:var(--shikkoku)}
 
     /* フッター */
     footer{
-      padding:clamp(2.5rem,4vw,3.5rem) clamp(1.2rem,4vw,3.5rem) 1.5rem;
-      border-top:1px solid rgba(184,138,58,.25);
+      padding:2.5rem var(--side) 2rem;
+      border-top:1px solid var(--sen);
       background:var(--kuro);
     }
     footer .end{
       display:grid;
-      grid-template-columns:1fr;
-      gap:2rem;
-      padding-bottom:2rem;
-      border-bottom:1px solid rgba(184,138,58,.15);
-      margin-bottom:1.5rem;
+      gap:1.25rem;
+      padding-bottom:1.5rem;
+      border-bottom:1px solid var(--sen);
+      margin-bottom:1.25rem;
     }
-    @media(min-width:780px){footer .end{grid-template-columns:1fr auto}}
     footer .links{
-      display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;
-      font-family:var(--font-shippori);font-size:.78rem;letter-spacing:.4em;color:var(--hai);
+      display:flex;flex-wrap:wrap;gap:0 1.35rem;
+      font-size:.875rem;letter-spacing:.14em;color:var(--hai-moji);
     }
     footer .copyr{
-      font-family:var(--font-shippori);
-      font-size:.7rem;
-      letter-spacing:.4em;
-      color:var(--hai);
-      opacity:.7;
+      font-size:.75rem;
+      letter-spacing:.1em;
+      color:var(--hai-moji);
+    }
+    footer .copyr .ph:first-child{margin-right:1.5em}
+    @media(min-width:760px){
+      footer .end{grid-template-columns:1fr auto;align-items:center}
+      footer .links{gap:0 2.2rem;letter-spacing:.3em}
+      footer .copyr{letter-spacing:.24em}
     }
 
-    /* アニメーション */
-    @keyframes shizuka{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    .reveal{animation:shizuka 1.4s cubic-bezier(.2,.7,.2,1) both}
-    .d1{animation-delay:.2s}.d2{animation-delay:.4s}.d3{animation-delay:.6s}.d4{animation-delay:.8s}
+    /* 現れ方：静かに。下の節は script が .wait を付け、画面に入ったときに外す */
+    @keyframes shizuka{from{opacity:0;translate:0 10px}}
+    .reveal{animation:shizuka .9s var(--ease) both}
+    .d1{animation-delay:.2s}.d2{animation-delay:.35s}.d3{animation-delay:.5s}.d4{animation-delay:.65s}
+    .wait{animation:none;opacity:0}
 
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0!important;transition:none!important}}
+    @media(prefers-reduced-motion:reduce),print{
+      *,*::before,*::after,*::backdrop{animation:none!important;transition:none!important}
+      .wait{opacity:1}
+      #denwa:target,#denwa:target+dd{background-color:rgba(184,138,58,.3)}
+    }
   </style>
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
+
 <header>
-  <a class="brand" href="../">
-    <span class="seal">徳</span>
-    <span class="brand-name">古美術 一徳<small>IKKOKU ── KOBIJUTSU</small></span>
+  <a class="brand" href="#main">
+    <span class="seal" aria-hidden="true">徳</span>
+    <span class="brand-name"><span class="ma">古美術</span>一徳<small>ITTOKU<span class="hiro"> ―― KOBIJUTSU</span></small></span>
   </a>
-  <nav>
-    <ul>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14"/><path d="M2 12h14"/></svg><span>メニュー</span>
+    </button>
+    <ul id="site-menu" class="links" popover="auto">
       <li><a href="#ippin">逸品列伝</a></li>
       <li><a href="#kanshiki">鑑識の言</a></li>
       <li><a href="#shujin">主人</a></li>
@@ -715,129 +839,115 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 
   <section class="tokonoma">
-    <div class="jiku reveal">
-      <div class="jiku-text">
-        <span>古</span><span>　</span>
-        <span>き</span><span>を</span>
-        <span>知</span><span>り</span>
-        <span>　</span>
-        <span>新</span><span>た</span>
-        <span>に</span>
-        <span>　</span>
-        <span>逸</span><span>品</span>
-        <span>を</span>
-        <span>　</span>
-        <span>蒐</span><span>む</span>
-        <span class="stamp">徳</span>
-      </div>
-    </div>
-    <div class="toko-body">
-      <h1 class="reveal d1">
-        <span class="gold">江戸</span>より<br>
-        <span class="gold">平成</span>へ、<br>
-        手渡された逸品。
-        <small>FROM EDO TO HEISEI ── KOBIJUTSU IKKOKU</small>
-      </h1>
-      <p class="reveal d2">
-        江戸後期から明治、大正にかけての和骨董を専門に扱う、京都の小さな古美術商です。古伊万里の染付、唐津、刀剣装具、書画、漆器、煎茶具——いずれも来歴を確かに辿ることのできる品のみを店頭に並べております。鑑識を厳しく行い、贋作・修復過多のものは決して扱いません。御来店の前にお問い合わせをいただければ幸甚に存じます。
-      </p>
-      <div class="meta reveal d3">
-        <span>創業<b>昭和五十二年</b></span>
-        <span>取扱<b>江戸 ・ 明治 ・ 大正</b></span>
-        <span>所在<b>京都 ・ 上京</b></span>
-        <span>所属<b>京都美術倶楽部</b></span>
-      </div>
-    </div>
+    <p class="jiku"><span class="jiku-text"><span class="gyou">古きを知り</span><span class="gyou">新たに逸品を蒐む<span class="stamp" aria-hidden="true">徳</span></span></span></p>
+    <h1 class="reveal d1"><span class="ph"><span class="gold">江戸</span>より</span><br><span class="ph"><span class="gold">平成</span>へ、</span><br><span class="ph">手渡された</span><span class="ph">逸品。</span><small><span class="ph">FROM EDO TO HEISEI</span> <span class="ph">―― KOBIJUTSU ITTOKU</span></small></h1>
+    <p class="koto reveal d2">江戸初期から<wbr>明治、<wbr>大正にかけての<wbr>和骨董を<wbr>専門に扱う、<wbr>京都の<wbr>小さな<wbr>古美術商です。<wbr>古伊万里の<wbr>染付、<wbr>唐津、<wbr>刀剣装具、<wbr>書画、<wbr>漆器、<wbr><span class="tsuzuki">煎茶具——</span><wbr>いずれも<wbr>来歴を<wbr>確かに<wbr>辿ることの<wbr>できる品のみを<wbr>店頭に<wbr>並べて<wbr>おります。<wbr>鑑識を<wbr>厳しく<wbr>行い、<wbr>贋作・<wbr>修復過多の<wbr>ものは<wbr>決して<wbr>扱いません。<wbr>御来店の<wbr>前に<wbr>お問い合わせを<wbr>いただければ<wbr>幸甚に存じます。</p>
+    <a class="btn reveal d3" href="#annai">来店の御案内</a>
+    <dl class="fuda reveal d4">
+      <div><dt>創業</dt><dd>昭和五十二年</dd></div>
+      <div><dt>取扱</dt><dd>江戸・明治・大正</dd></div>
+      <div><dt>所在</dt><dd>京都・上京</dd></div>
+      <div><dt>所属</dt><dd>京都の美術商組合</dd></div>
+    </dl>
   </section>
 
   <section id="ippin">
     <div class="shou">
       <div class="no">一</div>
-      <h2>
-        逸品列伝<small>IPPIN RETSU-DEN ── SELECT WORKS</small>
-      </h2>
-      <span class="right">令和六年 ・ 葉月 入荷</span>
+      <h2>逸品列伝<small><span class="ph">IPPIN RETSU-DEN</span> <span class="ph">―― SELECT WORKS</span></small></h2>
+      <span class="right">令和六年・葉月入荷</span>
     </div>
 
     <div class="ippin">
       <article class="hin reveal">
         <div class="hin-frame">
-          <svg class="hin-img" viewBox="0 0 200 280" aria-hidden="true">
+          <svg class="hin-img" viewBox="0 10 200 280" aria-hidden="true">
             <defs>
               <linearGradient id="ko1" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stop-color="#f4f0e6"/>
                 <stop offset="1" stop-color="#c8c0b0"/>
               </linearGradient>
+              <linearGradient id="ko2" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#cfc8b9"/>
+                <stop offset="1" stop-color="#f4f0e6"/>
+              </linearGradient>
             </defs>
-            <ellipse cx="100" cy="250" rx="70" ry="10" fill="rgba(0,0,0,.5)"/>
-            <path d="M50 130 Q50 70 100 65 Q150 70 150 130 L145 240 Q100 252 55 240 Z" fill="url(#ko1)" stroke="#3a3a3a" stroke-width="1"/>
-            <ellipse cx="100" cy="68" rx="48" ry="8" fill="#a8a298"/>
-            <ellipse cx="100" cy="68" rx="48" ry="8" fill="none" stroke="#3a3a3a" stroke-width="1"/>
-            <!-- 染付の絵 -->
-            <g fill="#1f2e4a" opacity=".85">
-              <path d="M70 120 Q85 110 100 120 Q115 110 130 120 Q125 140 100 145 Q75 140 70 120 Z"/>
-              <path d="M75 175 Q90 168 100 175 Q110 168 125 175 Q120 195 100 200 Q80 195 75 175 Z"/>
-              <circle cx="85" cy="135" r="2"/>
-              <circle cx="115" cy="135" r="2"/>
-              <path d="M88 155 L95 165 L105 165 L112 155" stroke="#1f2e4a" stroke-width="1.2" fill="none"/>
+            <ellipse cx="100" cy="236" rx="66" ry="8" fill="rgba(0,0,0,.5)"/>
+            <!-- 鉢（皿立てに掛けて、見込みを正面に） -->
+            <circle cx="100" cy="138" r="80" fill="url(#ko1)" stroke="#3a3a3a" stroke-width="1"/>
+            <circle cx="100" cy="138" r="53" fill="url(#ko2)"/>
+            <!-- 染付：縁の蔓草文 -->
+            <g fill="none" stroke="#1f2e4a" opacity=".85">
+              <circle cx="100" cy="138" r="75.5" stroke-width="1.6"/>
+              <circle cx="100" cy="138" r="53" stroke-width="1.8"/>
+              <circle cx="100" cy="138" r="49.5" stroke-width=".7"/>
+              <path d="M164 138Q154.8 146.7 160.9 157.8Q164.6 170.9 151.8 175.6Q139.2 177.2 137.6 189.8Q132.9 202.6 119.8 198.9Q108.7 192.8 100 202Q88.7 209.6 80.2 198.9Q74.8 187.5 62.4 189.8Q48.7 189.3 48.2 175.6Q50.5 163.2 39.1 157.8Q28.4 149.3 36 138Q45.2 129.3 39.1 118.2Q35.4 105.1 48.2 100.4Q60.8 98.8 62.4 86.2Q67.1 73.4 80.2 77.1Q91.3 83.2 100 74Q111.3 66.4 119.8 77.1Q125.2 88.5 137.6 86.2Q151.3 86.7 151.8 100.4Q149.5 112.8 160.9 118.2Q171.6 126.7 164 138Z" stroke-width="1.3"/>
             </g>
-            <!-- 高台 -->
-            <ellipse cx="100" cy="245" rx="35" ry="5" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+            <path d="M166.3 144.3Q170.3 149.1 165 152.5Q164.4 148.2 166.3 144.3ZM156.3 162.4Q150.6 163.8 152.9 169.2Q156 166.5 156.3 162.4ZM149.9 182.1Q150.3 188.3 144.1 187.9Q146.1 184.1 149.9 182.1ZM131.2 190.9Q125.8 188.6 124.4 194.3Q128.5 194 131.2 190.9ZM114.5 203Q111.1 208.3 106.3 204.3Q110.2 202.4 114.5 203ZM94.2 199.1Q91.1 194.1 86.7 197.9Q90.2 200 94.2 199.1ZM73.5 199.1Q67.7 201.4 66.1 195.4Q70.4 196.1 73.5 199.1ZM59.4 184Q59.8 178.2 54 178.6Q55.6 182.4 59.4 184ZM42.6 171.9Q36.6 170.3 38.9 164.5Q41.9 167.6 42.6 171.9ZM40.1 151.3Q43.9 146.9 38.9 143.8Q38 147.8 40.1 151.3ZM33.7 131.7Q29.7 126.9 35 123.5Q35.6 127.8 33.7 131.7ZM43.7 113.6Q49.4 112.2 47.1 106.8Q44 109.5 43.7 113.6ZM50.1 93.9Q49.7 87.7 55.9 88.1Q53.9 91.9 50.1 93.9ZM68.8 85.1Q74.2 87.4 75.6 81.7Q71.5 82 68.8 85.1ZM85.5 73Q88.9 67.7 93.7 71.7Q89.8 73.6 85.5 73ZM105.8 76.9Q108.9 81.9 113.3 78.1Q109.8 76 105.8 76.9ZM126.5 76.9Q132.3 74.6 133.9 80.6Q129.6 79.9 126.5 76.9ZM140.6 92Q140.2 97.8 146 97.4Q144.4 93.6 140.6 92ZM157.4 104.1Q163.4 105.7 161.1 111.5Q158.1 108.4 157.4 104.1ZM159.9 124.7Q156.1 129.1 161.1 132.2Q162 128.2 159.9 124.7Z" fill="#1f2e4a" opacity=".85"/>
+            <!-- 染付：見込みの山水 -->
+            <g fill="#1f2e4a">
+              <path d="M58 139 Q66 124 73 119 Q78 124 82 127 Q89 108 96 102 Q104 111 110 125 Q115 117 121 115 Q132 124 142 139 Z" opacity=".38"/>
+              <path d="M54 154 Q61 142 71 140 Q82 143 91 154 Z" opacity=".85"/>
+              <path d="M121 154 Q129 147 137 148 Q143 150 146 154 Z" opacity=".6"/>
+              <path d="M75.2 141 Q72 131 75 121 L73.6 121 Q70 131 72.6 141 Z" opacity=".85"/>
+              <g opacity=".85"><ellipse cx="75" cy="120.5" rx="6" ry="2.7"/><ellipse cx="67.5" cy="126.5" rx="6.5" ry="2.7"/><ellipse cx="80" cy="130" rx="6.5" ry="2.7"/></g>
+              <path d="M101 153 Q109 157 118 153 Q116 158 113 158 L105 158 Q102 157 101 153 Z M109 153 L109 145 L114 151 Z" opacity=".85"/>
+            </g>
+            <path d="M64 163 H92 M99 165 H131 M78 171 H120 M88 178 H112" fill="none" stroke="#1f2e4a" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+            <!-- 皿立て -->
+            <path d="M66 231 Q66 212 76 205 L81 212 Q75 218 75 226 H125 Q125 218 119 212 L124 205 Q134 212 134 231 Z" fill="#6a4a30" stroke="#1a1010" stroke-width="1"/>
           </svg>
         </div>
         <div class="hin-cap">
-          <div class="hin-kigou">第 壹 號</div>
-          <h3>古伊万里 染付 山水文 大鉢<small>KO-IMARI · SANSUI · OBACHI</small></h3>
-          <span class="hin-jidai">江戸中期 ・ 元禄頃</span>
-          <p>有田 ・ 元禄〜享保にかけての一品。中央に山水を描き、周縁に蔓草文を巡らす。呉須の発色が抜群に良く、見込みの絵付けも省略のない丁寧な筆致。底面に「大明成化年製」の銘あり。</p>
+          <div class="hin-kigou">第壹號</div>
+          <h3><span class="ph ma"><span class="ma">古伊万里</span>染付</span><span class="ph"><span class="ma">山水文</span>大鉢</span><small>KO-IMARI · SANSUI · OBACHI</small></h3>
+          <span class="hin-jidai">江戸中期・元禄頃</span>
+          <p>有田・<wbr><span class="tsuzuki">元禄〜享保</span>に<wbr>かけての<wbr>一品。<wbr>中央に<wbr>山水を描き、<wbr>周縁に<wbr>蔓草文を<wbr>巡らす。<wbr>呉須の<wbr>発色が<wbr>抜群に良く、<wbr>見込みの<wbr>絵付けも<wbr>省略のない<wbr>丁寧な<wbr>筆致。<wbr>底面に<wbr><span class="tsuzuki">「大明成化年製」の銘あり。</span></p>
           <dl class="hin-meta">
-            <dt>寸法</dt><dd>径 三五.五糎 ・ 高 八.二糎</dd>
-            <dt>状態</dt><dd>無傷 / ホツ・ニュウなし</dd>
-            <dt>箱</dt><dd>合せ箱 ・ 桐</dd>
+            <dt>寸法</dt><dd><span class="ph ma">径三五・五糎</span><span class="ph">高八・二糎</span></dd>
+            <dt>状態</dt><dd>無傷／ホツ・ニュウなし</dd>
+            <dt>箱</dt><dd>合せ箱・桐</dd>
           </dl>
-          <div class="nedan">
-            ¥ 380,000<small>税込 ・ 鑑定書付</small>
-          </div>
+          <div class="nedan">¥ 380,000<small>税込・鑑定書付</small></div>
         </div>
       </article>
 
-      <article class="hin reveal d1">
+      <article class="hin reveal">
         <div class="hin-frame">
-          <svg class="hin-img" viewBox="0 0 200 280" aria-hidden="true">
-            <ellipse cx="100" cy="250" rx="70" ry="9" fill="rgba(0,0,0,.5)"/>
-            <path d="M55 160 Q55 95 100 88 Q145 95 145 160 L142 235 Q100 248 58 235 Z" fill="#6a4a30" stroke="#1a1010" stroke-width="1"/>
-            <path d="M55 160 L142 160" stroke="#1a1010" stroke-width="1"/>
-            <ellipse cx="100" cy="92" rx="42" ry="6" fill="#3a2515"/>
-            <!-- 文様 -->
-            <g fill="#b88a3a" opacity=".75">
-              <path d="M75 110 Q100 105 120 110 Q115 130 100 132 Q85 130 75 110 Z"/>
-              <path d="M70 175 Q85 170 95 175 Q90 195 75 198 Q65 195 70 175 Z"/>
-              <path d="M105 175 Q120 170 130 175 Q125 195 110 198 Q100 195 105 175 Z"/>
-              <circle cx="100" cy="155" r="3"/>
-            </g>
-            <ellipse cx="100" cy="240" rx="38" ry="4" fill="none" stroke="#1a1010" stroke-width="1"/>
+          <svg class="hin-img" viewBox="0 24 200 280" aria-hidden="true">
+            <ellipse cx="100" cy="221" rx="72" ry="9" fill="rgba(0,0,0,.5)"/>
+            <!-- 高台 -->
+            <path d="M74 202 L78 216 Q100 222 122 216 L126 202 Z" fill="#8a6a48" stroke="#1a1010" stroke-width="1"/>
+            <!-- 胴（鉄釉） -->
+            <path d="M36 118 Q36 160 48 182 Q58 200 76 205 Q100 210 126 205 Q144 200 153 181 Q164 158 164 116 Z" fill="#6a4a30" stroke="#1a1010" stroke-width="1"/>
+            <!-- 火間 -->
+            <path d="M58 193 Q66 186 74 191 Q80 197 76 204.5 Q64 201 58 193 Z" fill="#8a6a48"/>
+            <!-- 藁灰釉の流れ -->
+            <path d="M36 118 Q64 131 100 131 Q138 131 164 116 Q164 138 160 152 Q154 162 149 151 Q143 143 137 160 Q131 180 124 162 Q118 147 108 154 Q99 160 95 177 Q88 192 83 170 Q78 150 68 157 Q60 166 54 158 Q48 146 42 154 Q36 138 36 118 Z" fill="#d8d0c0" opacity=".88"/>
+            <path d="M42 154 Q48 146 54 158 Q60 166 68 157 Q78 150 83 170 Q88 192 95 177 Q99 160 108 154 Q118 147 124 162 Q131 180 137 160 Q143 143 149 151 Q154 162 160 152" fill="none" stroke="#b88a3a" stroke-width="1.6" opacity=".75"/>
+            <!-- 口 -->
+            <path d="M36 118 Q36 106 98 105 Q164 104 164 116 Q162 130 100 131 Q38 131 36 118 Z" fill="#3a2515" stroke="#1a1010" stroke-width="1"/>
+            <path d="M43 121 Q60 111 100 110 Q142 110 158 119" fill="none" stroke="#b88a3a" stroke-width="1" opacity=".45"/>
           </svg>
         </div>
         <div class="hin-cap">
-          <div class="hin-kigou">第 貳 號</div>
-          <h3>唐津 朝鮮唐津 茶碗<small>KARATSU · CHOSEN KARATSU</small></h3>
-          <span class="hin-jidai">江戸初期 ・ 慶長頃</span>
-          <p>古唐津、慶長頃の朝鮮唐津茶碗。鉄釉と藁灰釉の景色が見事で、火間も自然。胴の歪み、高台の削りに当代の趣を残す。中興名物といい得る一品。底に小さな目跡あり。煎茶 ・ 抹茶ともに使い得る。</p>
+          <div class="hin-kigou">第貳號</div>
+          <h3><span class="ph ma">唐津</span><span class="ph"><span class="ma">朝鮮唐津</span>茶碗</span><small>KARATSU · CHOSEN KARATSU</small></h3>
+          <span class="hin-jidai">江戸初期・慶長頃</span>
+          <p>古唐津、<wbr>慶長頃の<wbr>朝鮮唐津茶碗。<wbr>鉄釉と<wbr>藁灰釉の<wbr>景色が<wbr>見事で、<wbr>火間も自然。<wbr>胴の歪み、<wbr>高台の<wbr>削りに<wbr>当代の趣を<wbr>残す。<wbr>中興名物と<wbr>いい得る<wbr>一品。<wbr>底に<wbr>小さな<wbr>目跡あり。<wbr>煎茶・抹茶<wbr>ともに使い得る。</p>
           <dl class="hin-meta">
-            <dt>寸法</dt><dd>径 一二.八糎 ・ 高 八.〇糎</dd>
-            <dt>状態</dt><dd>本歌 ・ 良好 / 古修理なし</dd>
-            <dt>箱</dt><dd>古桐合 / 識箱別添</dd>
+            <dt>寸法</dt><dd><span class="ph ma">径一二・八糎</span><span class="ph">高八・〇糎</span></dd>
+            <dt>状態</dt><dd>本歌・良好／古修理なし</dd>
+            <dt>箱</dt><dd>古桐合／識箱別添</dd>
           </dl>
-          <div class="nedan">
-            ¥ 820,000<small>税込 ・ 鑑定書付</small>
-          </div>
+          <div class="nedan">¥ 820,000<small>税込・鑑定書付</small></div>
         </div>
       </article>
 
-      <article class="hin reveal d2">
+      <article class="hin reveal">
         <div class="hin-frame">
           <svg class="hin-img" viewBox="0 0 200 280" aria-hidden="true">
             <rect x="55" y="40" width="90" height="200" fill="#f4f0e6" stroke="#1a1010" stroke-width="1.5"/>
@@ -847,8 +957,8 @@
             <g fill="#1a1010" opacity=".85">
               <text x="100" y="80" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="22" letter-spacing="2">山</text>
               <text x="100" y="115" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="22" letter-spacing="2">中</text>
-              <text x="100" y="150" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="22" letter-spacing="2">問</text>
-              <text x="100" y="185" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="22" letter-spacing="2">答</text>
+              <text x="100" y="150" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="22" letter-spacing="2">閑</text>
+              <text x="100" y="185" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="22" letter-spacing="2">居</text>
             </g>
             <!-- 印 -->
             <rect x="86" y="200" width="14" height="14" fill="#a8302a"/>
@@ -856,22 +966,20 @@
           </svg>
         </div>
         <div class="hin-cap">
-          <div class="hin-kigou">第 參 號</div>
-          <h3>頼山陽 自詠詩 一幅<small>RAI SAN'YO · JI-EI SHI</small></h3>
-          <span class="hin-jidai">江戸後期 ・ 文政頃</span>
-          <p>頼山陽（一七八〇 ─ 一八三二）の自詠による七言絶句一幅。落款・印章ともに山陽の典型。本紙は楮紙、表装は緞子。経年並みのヤケ少々あるも、墨色冴え、文字に勢いある優品。書斎の床に最適。</p>
+          <div class="hin-kigou">第參號</div>
+          <h3><span class="ph ma">頼山陽</span><span class="ph"><span class="ma">自詠詩</span>一幅</span><small>RAI SAN'YO · JI-EI SHI</small></h3>
+          <span class="hin-jidai">江戸後期・文政頃</span>
+          <p>頼山陽<wbr><span class="tsuzuki">（一七八〇〜一八三二）</span>の<wbr>自詠による<wbr>七言絶句<wbr>一幅。<wbr>落款・<wbr>印章ともに<wbr>山陽の<wbr>典型。<wbr>本紙は<wbr>楮紙、<wbr>表装は<wbr>緞子。<wbr>経年並みの<wbr>ヤケ<wbr>少々あるも、<wbr>墨色冴え、<wbr>文字に<wbr>勢いある<wbr>優品。<wbr>書斎の床に最適。</p>
           <dl class="hin-meta">
-            <dt>寸法</dt><dd>本紙 一一〇 × 三四糎</dd>
+            <dt>寸法</dt><dd><span class="ma">本紙</span>一一〇×三四糎</dd>
             <dt>状態</dt><dd>表装は明治期の改装と推定</dd>
-            <dt>箱</dt><dd>桐塗箱 ・ 識者識箱付</dd>
+            <dt>箱</dt><dd>桐塗箱・識者識箱付</dd>
           </dl>
-          <div class="nedan">
-            ¥ 1,250,000<small>税込 ・ 鑑定書付</small>
-          </div>
+          <div class="nedan">¥ 1,250,000<small>税込・鑑定書付</small></div>
         </div>
       </article>
 
-      <article class="hin reveal d3">
+      <article class="hin reveal">
         <div class="hin-frame">
           <svg class="hin-img" viewBox="0 0 200 280" aria-hidden="true">
             <rect x="50" y="40" width="100" height="200" rx="6" fill="#0c0a08" stroke="#b88a3a" stroke-width="1.5"/>
@@ -885,18 +993,16 @@
           </svg>
         </div>
         <div class="hin-cap">
-          <div class="hin-kigou">第 肆 號</div>
-          <h3>蒔絵 印籠 ・ 桐鳳凰文<small>MAKIE INRO · KIRI-HOO</small></h3>
-          <span class="hin-jidai">江戸末期 ・ 嘉永頃</span>
-          <p>四段印籠、黒漆地に高蒔絵で桐に鳳凰を描く。緒締めは珊瑚、根付は獅子。蒔絵は研出・高蒔絵を併用した上手作。蓋の合いが極めて精確で、職人の腕の高さを語る。</p>
+          <div class="hin-kigou">第肆號</div>
+          <h3><span class="ph">蒔絵印籠・</span><span class="ph">桐鳳凰文</span><small>MAKIE INRO · KIRI-HOO</small></h3>
+          <span class="hin-jidai">江戸末期・嘉永頃</span>
+          <p>四段印籠、<wbr>黒漆地に<wbr>高蒔絵で<wbr>桐に<wbr>鳳凰を<wbr>描く。<wbr>緒締めは<wbr>珊瑚、<wbr>根付は<wbr>獅子。<wbr>蒔絵は<wbr>研出・<wbr>高蒔絵を<wbr>併用した<wbr>上手作。<wbr>蓋の<wbr>合いが<wbr>極めて<wbr>精確で、<wbr>職人の<wbr>腕の高さを語る。</p>
           <dl class="hin-meta">
-            <dt>寸法</dt><dd>高 七.五糎 ・ 幅 五.六糎</dd>
+            <dt>寸法</dt><dd><span class="ph ma">高七・五糎</span><span class="ph">幅五・六糎</span></dd>
             <dt>状態</dt><dd>四段、すべて合い良し</dd>
-            <dt>付属</dt><dd>緒締 ・ 根付一体</dd>
+            <dt>付属</dt><dd>緒締・根付一体</dd>
           </dl>
-          <div class="nedan">
-            ¥ 480,000<small>税込 ・ 鑑定書付</small>
-          </div>
+          <div class="nedan">¥ 480,000<small>税込・鑑定書付</small></div>
         </div>
       </article>
     </div>
@@ -905,27 +1011,15 @@
   <section id="kanshiki" class="kanshiki">
     <div class="shou">
       <div class="no">二</div>
-      <h2>
-        鑑識の言<small>KANSHIKI ── DISCERNMENT</small>
-      </h2>
+      <h2>鑑識の言<small><span class="ph">KANSHIKI</span> <span class="ph">―― DISCERNMENT</span></small></h2>
     </div>
     <div class="kanshiki-wrap">
-      <div class="kan-tate reveal">
-        <span>　骨</span><span>　董</span><span>　に</span>
-        <span class="em">　真</span><span class="em">　贋</span>
-        <span>　は</span><span>　あ</span><span>　れ</span>
-        <span>　ど</span>
-        <span>　値</span>
-        <span>　に</span>
-        <span class="em">　優</span><span class="em">　劣</span>
-        <span>　は</span>
-        <span>　な</span><span>　し</span>
-      </div>
-      <div class="kan-body reveal d1">
-        <p>古美術を商って四十有余年。<span class="em">真贋を見極める</span>とは、伝来を辿り、釉薬を識り、土を撫で、絵筆の運びを覚えるという、絶え間ない地味な作業の積み重ねに過ぎぬというのが、私の到達した素朴な結論であります。</p>
-        <p>近年、海外の古美術市場では、日本の骨董が驚くべき高値で取引されておりますが、私どもはこの種の流行を冷ややかに見ております。<span class="em">本物は本物</span>、贋作は贋作。値の上下に左右されることなく、品そのものの語る歴史と美しさを、お客様にお伝えするのが商人の本分と心得ております。</p>
-        <p>当店は、徒に値を吊り上げることをせず、また真贋に少しでも疑義がある品は、いかに利が見込めようとも扱いません。買い取りに当たっても同様、誠意をもって応じてまいります。何卒、御理解いただきたく存じます。</p>
-        <p class="sign">店主 ・ 佐藤 雅彦</p>
+      <p class="kan-tate reveal"><span class="gyou">骨董に<span class="em">真贋</span>はあれど</span><span class="gyou">値に<span class="em">優劣</span>はなし</span></p>
+      <div class="kan-body reveal">
+        <p>古美術を<wbr>商って<wbr>二十有余年。<wbr><span class="em">真贋を見極める</span>とは、<wbr>伝来を<wbr>辿り、<wbr>釉薬を<wbr>識り、<wbr>土を撫で、<wbr>絵筆の<wbr>運びを<wbr>覚えると<wbr>いう、<wbr>絶え間ない<wbr>地味な<wbr>作業の<wbr>積み重ねに<wbr>過ぎぬと<wbr>いうのが、<wbr>私の<wbr>到達した<wbr>素朴な<wbr>結論であります。</p>
+        <p>近年、<wbr>海外の<wbr>古美術市場では、<wbr>日本の<wbr>骨董が<wbr>驚くべき<wbr>高値で<wbr>取引されて<wbr>おりますが、<wbr>私どもは<wbr>この種の<wbr>流行を<wbr>冷ややかに<wbr>見ております。<wbr><span class="em">本物は本物</span>、<wbr>贋作は<wbr>贋作。<wbr>値の<wbr>上下に<wbr>左右される<wbr>ことなく、<wbr>品そのものの<wbr>語る<wbr>歴史と<wbr>美しさを、<wbr>お客様に<wbr>お伝えするのが<wbr>商人の<wbr>本分と<wbr>心得ております。</p>
+        <p>当店は、<wbr>徒に<wbr>値を<wbr>吊り上げる<wbr>ことを<wbr>せず、<wbr>また<wbr>真贋に<wbr>少しでも<wbr>疑義がある<wbr>品は、<wbr>いかに<wbr>利が<wbr>見込めようとも<wbr>扱いません。<wbr>買い取りに<wbr>当たっても<wbr>同様、<wbr>誠意を<wbr>もって<wbr>応じて<wbr>まいります。<wbr>何卒、<wbr>御理解<wbr>いただきたく存じます。</p>
+        <p class="sign">店主・水越宗彦</p>
       </div>
     </div>
   </section>
@@ -933,35 +1027,33 @@
   <section id="raireki" class="raireki">
     <div class="shou">
       <div class="no">三</div>
-      <h2>
-        当店の来歴<small>RAIREKI ── THE SHOP'S HISTORY</small>
-      </h2>
+      <h2>当店の来歴<small><span class="ph">RAIREKI</span> <span class="ph">―― THE SHOP'S HISTORY</span></small></h2>
     </div>
     <div class="nenpyou">
       <div class="nen reveal">
         <div class="toshi">昭和五二</div>
-        <h4>京都 ・ 寺町に開業</h4>
-        <p>初代 佐藤 一徳が、京都市中京区寺町三条に「古美術 一徳」を開く。明治より続く骨董商の家系。当初は煎茶具と書画を中心に商う。</p>
+        <h3>京都・寺町に開業</h3>
+        <p>初代水越一徳が、<wbr>京都市<wbr>中京区<wbr>寺町三条に<wbr><span class="tsuzuki">「<span class="ma">古美術</span>一徳」</span>を<wbr>開く。<wbr>明治より<wbr>続く<wbr>骨董商の<wbr>家系。<wbr>当初は<wbr>煎茶具と<wbr>書画を<wbr>中心に商う。</p>
       </div>
       <div class="nen reveal">
         <div class="toshi">昭和六一</div>
-        <h4>京都美術倶楽部 加入</h4>
-        <p>京都美術倶楽部の交換会員として認められる。これを機に古伊万里・唐津など、やきものを取扱品目に加えた。</p>
+        <h3>京都の美術商組合に加入</h3>
+        <p>京都の<wbr>美術商組合の<wbr>交換会員として<wbr>認められる。<wbr>これを<wbr>機に<wbr>古伊万里・<wbr>唐津など、<wbr>やきものを<wbr>取扱品目に加えた。</p>
       </div>
       <div class="nen reveal">
-        <div class="toshi">平成 二</div>
-        <h4>東京 ・ 京橋に支店</h4>
-        <p>初代の長男 ・ 一郎が東京京橋 一丁目に支店を開く。同年、東京美術倶楽部の交換会員に加わる。</p>
+        <div class="toshi">平成二</div>
+        <h3>東京・京橋に支店</h3>
+        <p>初代の<wbr><span class="tsuzuki">長男・一郎が</span><wbr>東京京橋<wbr>一丁目に<wbr>支店を<wbr>開く。<wbr>同年、<wbr>東京の<wbr>美術商組合の<wbr>交換会員に加わる。</p>
       </div>
       <div class="nen reveal">
         <div class="toshi">平成一七</div>
-        <h4>初代 ・ 一徳 逝去</h4>
-        <p>初代 ・ 佐藤 一徳が八三歳で逝去。長男 ・ 一郎が二代目を継ぐ。同時に京橋店を閉じ、本店の上京区に集約。</p>
+        <h3>初代・一徳逝去</h3>
+        <p><span class="tsuzuki">初代・水越一徳が</span><wbr>八三歳で<wbr>逝去。<wbr><span class="tsuzuki">長男・一郎が</span><wbr>二代目を<wbr>継ぐ。<wbr>同時に<wbr>京橋店を<wbr>閉じ、<wbr>本店を<wbr>上京区に移して集約。</p>
       </div>
       <div class="nen reveal">
-        <div class="toshi">令和 二</div>
-        <h4>三代目 ・ 雅彦 襲名</h4>
-        <p>二代 ・ 一郎の長男 ・ 雅彦が三代目を継ぐ。当代は美術史学を専修し、特に近世のやきものと文人の書画を得意とする。</p>
+        <div class="toshi">令和二</div>
+        <h3>三代目・宗彦襲名</h3>
+        <p><span class="tsuzuki">二代・一郎の</span><wbr><span class="tsuzuki">長男・宗彦が</span><wbr>三代目を<wbr>継ぐ。<wbr>当代は<wbr>美術史学を<wbr>専修し、<wbr>特に<wbr>近世の<wbr>やきものと<wbr>文人の<wbr>書画を得意とする。</p>
       </div>
     </div>
   </section>
@@ -969,52 +1061,74 @@
   <section id="shujin" class="shujin">
     <div class="shou">
       <div class="no">四</div>
-      <h2>
-        当代主人<small>TOUDAI SHUJIN ── THE CURRENT PROPRIETOR</small>
-      </h2>
+      <h2>当代主人<small><span class="ph">TOUDAI SHUJIN</span> <span class="ph">―― THE CURRENT PROPRIETOR</span></small></h2>
     </div>
     <div class="shujin-wrap">
       <div class="shujin-port reveal">
-        <svg viewBox="0 0 100 140" aria-hidden="true">
-          <circle cx="50" cy="40" r="22" fill="#b88a3a" opacity=".4"/>
-          <path d="M28 80 Q28 65 50 60 Q72 65 72 80 L72 135 L28 135 Z" fill="#b88a3a" opacity=".3"/>
-          <text x="50" y="46" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="14" fill="#f4f0e6" letter-spacing="1">主人</text>
+        <svg viewBox="0 0 640 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <!-- 月と霞 -->
+          <defs><linearGradient id="tsuki" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c89c51" stop-opacity=".68"/><stop offset="1" stop-color="#b88a3a" stop-opacity=".05"/></linearGradient></defs>
+          <circle cx="334" cy="282" r="230" fill="url(#tsuki)"/>
+          <path d="M430 128H700a9 9 0 0 1 0 18H430a9 9 0 0 1 0-18zM486 154H700a6 6 0 0 1 0 12H486a6 6 0 0 1 0-12zM-20 232H150a8 8 0 0 1 0 16H-20a8 8 0 0 1 0-16zM-20 256H116a5 5 0 0 1 0 10H-20a5 5 0 0 1 0-10z" fill="#1e2a41"/>
+          <!-- 棚と、第貳號の茶碗 -->
+          <path d="M404 385H640V396H404z" fill="#2a1f14"/>
+          <path d="M404 383H640V386H404zM404 395H640V397H404z" fill="#b88a3a"/>
+          <path d="M473 371c0 3 3 11 3 13 4 0 13 2 20 2 7 0 16-2 20-2 0-2 3-10 3-13z" fill="#8a6a48"/>
+          <path d="M446 308c0 6-1 22 1 31 2 9 7 19 11 25 5 6 10 8 16 10 7 2 15 2 22 2 7 0 15 0 22-2 6-2 12-5 17-12 4-6 8-16 10-25 2-9 1-25 1-30z" fill="#6a4a30"/>
+          <path d="M446 308c2 2 6 6 14 8 8 2 24 4 36 4 12 0 28-2 36-4 8-2 12-8 14-9 0 4 0 21-1 25-1 1-4 9-7 9-2 0-4-11-7-9-2 1-5 13-7 18-3 4-6 11-8 9-3-3-4-20-7-24-3-3-8-1-11 4-4 5-6 24-9 25-3 2-6-11-9-16-3-5-6-13-9-13-3 0-6 12-9 13-3 1-7-6-9-9-3-3-6-6-7-7 0-4 0-20 0-24z" fill="#d8d0c0"/>
+          <path d="M446 308c2 2 6 6 14 8 8 2 24 4 36 4 12 0 28-2 36-4 8-2 12-8 14-9-1-2 2-6-7-8-8-2-29-4-43-4-14 0-35 3-43 5-9 3-6 7-7 8z" fill="#3a2515"/>
+          <path d="M446 332c0 1 1 3 3 4 1 1 2 3 4 5 1 1 3 5 5 6 2 1 4 2 6 0 2-1 4-7 6-9 1-1 1-1 2 0 1 1 3 5 5 8 1 3 3 7 5 10 1 3 3 10 6 10 2 0 4-7 6-11 2-5 3-12 5-15 2-3 4-4 5-5 2 0 3 0 4 2 1 3 2 11 4 15 1 4 4 8 6 9 1 0 3-4 5-7 1-2 3-5 4-9 1-3 3-9 4-11 1-2 1-1 2 0 1 2 2 7 4 7 2 1 4-2 6-3 1-2 2-5 3-6l-1-1c-1 1-3 4-4 6-1 1-2 3-3 3-1-1-2-6-3-7-2-1-5-2-6 0-2 2-3 8-4 11-2 4-3 7-4 9-2 2-3 5-4 5-1 0-1-3-2-7-1-3-2-12-4-15-2-3-5-4-8-3-2 0-4 2-6 5-2 4-4 12-6 16-1 4-1 9-3 9-1 0-2-5-4-8-1-3-3-7-5-11-1-3-3-7-5-8-2-1-5-1-7 1-2 2-3 7-5 9-1 1-1 1-3-1-1-1-3-4-5-6-1-2-3-3-4-4-1-2-2-3-3-4z" fill="#b88a3a"/>
+          <!-- 首と顔（奥を向いて、目鼻は見えない）・髪・耳・眼鏡 -->
+          <path d="M192 278c-1 4 0 14-3 25-3 11-13 35-15 42 6 3 25 15 39 17 14 3 38-3 45-4-1-4-6-16-7-23-2-7-1-15-1-19 3-1 12-4 18-8 5-4 12-10 15-16 4-5 5-12 5-18 1-5-2-9-2-13 1-4 5-4 6-10 1-6 2-16 0-24-2-7-11-17-14-20-6 1-27-4-41 8-15 11-38 52-45 63z" fill="#c9ad78"/>
+          <path d="M293 231c0-4 4-15 2-22-3-7-8-15-15-21-8-6-18-11-28-13-10-2-24-2-33 2-10 3-18 11-24 20-6 9-8 21-10 32-2 10-3 21-2 31 1 9 6 22 7 27 2 0 10 4 14 4 5 0 10-2 14-5 4-4 10-13 12-15 0-3-2-12 0-17 2-5 7-11 12-13 4-1 11 4 14 4 1-2 2-9 5-12 4-3 9-6 14-7 6 0 15 4 18 5z" fill="#17130f"/>
+          <path d="M271 186c-4 0-15-2-22-2-8 1-18 2-25 6-8 4-15 10-20 17-6 7-9 16-11 24-2 8-3 20-3 24l0 0c0-4 2-15 4-23 3-8 6-17 12-23 5-7 12-13 19-16 7-4 16-5 24-6 7-1 18 0 22 0zM282 197c-4 0-15-1-23 0-7 1-17 2-24 6-8 3-15 8-20 15-5 7-9 17-12 26-3 9-4 23-5 27l0 0c1-4 3-18 7-26 3-9 7-19 12-25 5-7 12-11 19-15 7-3 16-5 24-6 7-1 18-1 22-1zM287 209c-3 0-11-1-18 1-6 1-14 2-21 6-6 3-13 8-18 14-5 6-9 15-12 23-3 7-5 19-6 22l0 0c1-3 4-15 7-22 3-7 7-15 12-21 5-6 12-10 19-14 6-3 13-5 19-6 7-2 15-2 18-2zM251 180c-3 0-11 1-17 3-6 2-15 5-20 9-6 4-11 11-14 17-4 5-8 12-9 15l0 0c1-2 6-9 10-15 4-5 8-11 14-15 5-5 13-6 19-9 7-2 15-4 17-5zM289 221c-2 0-6-1-10-1-4 1-8 1-13 2-4 2-9 5-12 7-4 3-8 6-10 7l0 0c2-1 7-4 10-6 4-2 9-5 13-6 4-1 9-1 12-2 4 0 8 0 10-1z" fill="#cfc09c" opacity="0.7"/>
+          <path d="M236 266c0-2-1-9 0-13 0-3 3-7 5-8 2-2 5-3 7-3 2 1 5 3 6 6 0 2 0 7-1 11-1 4-4 9-6 12-2 3-5 7-7 8-2 2-4 1-5 1l0 1c1 0 4 1 6 0 3-2 6-5 8-8 3-4 6-9 7-13 1-5 2-10 1-13-1-4-5-8-8-8-3-1-8 0-11 3-2 2-5 7-5 11-1 5 2 11 2 13zM243 253c0 0 2 2 2 3 1 1 2 1 2 3 0 1-1 3-2 5-1 2-2 4-2 5l0 0c0-1 2-2 3-4 1-2 3-4 3-6 0-2-1-4-2-5-1-1-3-1-3-2zM291 229c0 3 1 13 0 17-1 5-3 7-4 10 0 3-2 6-2 10 0 3 2 6 1 10 0 4-1 9-3 14-2 4-6 9-10 12-4 4-10 8-14 10-4 2-9 4-11 3-3 0-5-3-6-4l-1 1c1 1 3 4 6 5 3 0 8-1 13-3 5-2 10-6 15-9 4-4 8-9 11-14 2-5 3-10 4-15 0-4-2-8-2-11 0-3 1-4 2-7 1-3 3-7 3-11 1-5-1-15-1-18zM191 289c0 1 0 6-1 9 0 4 0 8-1 12-1 5-4 10-5 14-2 4-4 9-5 11l0 0c1-2 4-7 6-11 2-4 5-9 6-13 2-4 2-9 2-13 0-4-1-8-1-9z" fill="#5a3d22"/>
+          <path d="M253 250c2 0 6 1 9 1 4 0 8 0 12-1 3 0 7 0 10 0 3 0 7-1 8-1l0-3c-1 0-5 0-8 0-3 0-7 0-10 0-4 0-8 0-12 0-3 1-7 1-9 1zM292 247c1 0 4 1 5 2 2 1 3 2 3 4 0 3-1 8-2 11-1 2-2 4-4 5-2 1-5 2-6 3l1 1c1 0 4 0 6-2 2-1 5-3 6-6 1-3 2-9 2-12 0-3-3-5-4-7-2-1-5-1-6-2z" fill="#1a1010"/>
+          <!-- 羽織 -->
+          <path d="M176 346c-6 1-23 5-35 11-12 6-27 12-37 24-10 11-16 28-22 45-7 16-12 36-17 55-5 20-10 40-13 60-3 20-5 38-6 59-1 21 0 56 0 67 52 0 259 0 311 0-2-8-7-35-9-52-3-16-5-40-6-48 4-3 12-13 22-17 10-4 26-4 36-10 10-6 20-22 24-26 2-7 11-25 10-42-1-17-13-52-16-62-4 2-14 8-22 9-8 1-15 1-24-1-9-2-19-6-28-12-9-6-16-13-24-21-9-8-19-20-28-26-10-7-25-13-30-15-7-2-29-8-43-8-14 1-35 8-43 10z" fill="#0d0b09"/>
+          <path d="M176 344c-4 2-17 4-27 7-10 4-22 8-31 15-10 6-19 16-26 26-7 11-11 24-16 38-5 14-9 29-13 44-4 15-8 31-11 46-3 16-5 31-6 47-2 16-3 32-3 49 0 17 1 43 1 51l5 0c0-8-1-34-1-51 1-17 2-33 3-49 2-16 4-30 8-45 3-16 7-31 11-46 4-15 8-30 13-44 4-13 9-26 15-37 6-10 14-18 23-24 9-7 20-12 29-16 10-4 22-7 27-8zM261 345c4 1 13 5 19 9 6 4 13 9 19 15 7 5 13 12 18 18 6 6 11 11 17 15 5 5 12 9 18 12 6 3 13 5 19 7 6 1 12 2 17 1 6 0 12-2 17-4 5-2 11-6 13-7l0-2c-3 1-10 4-14 6-5 1-11 2-16 2-5 1-10 0-15-2-6-1-13-4-18-7-6-3-12-6-17-11-6-4-11-9-16-15-6-5-12-12-19-17-7-6-15-11-21-15-7-3-16-6-20-7zM417 411c1 2 4 9 6 15 2 5 5 12 6 19 2 8 3 15 3 23 0 8-2 17-3 25-2 7-5 17-6 21l2 0c1-3 5-13 7-20 2-8 4-18 4-26 1-8-1-16-2-24-2-7-4-14-7-20-2-6-6-12-8-15zM423 513c-2 3-7 9-12 14-5 4-10 9-16 12-6 4-12 8-19 8-6 1-13-1-20-3-6-3-15-9-18-10l0 0c3 2 10 9 17 12 6 3 15 6 22 6 7-1 14-4 21-8 6-4 12-10 16-15 5-4 9-12 11-14zM160 363c2-2 7-9 13-12 5-3 11-7 18-9 7-2 16-3 25-3 8-1 16-1 24 0 8 2 16 5 23 9 7 4 16 12 19 15l1-1c-3-3-11-12-18-16-7-5-16-9-24-11-8-2-17-2-26-1-8 0-17 1-25 4-7 2-15 7-20 11-5 4-9 11-11 13zM343 569c1 3 1 11 1 18 1 7 2 16 4 25 1 9 3 21 5 30 2 10 4 21 5 26l2-1c-1-4-3-16-4-25-2-9-3-21-5-31-1-9-2-17-3-25-2-7-3-14-4-17z" fill="#b88a3a"/>
+          <path d="M177 337c1-1 2-2 5-3 3-1 8-3 13-4 5-2 13-5 19-6 7-1 13-2 19 0 5 1 10 5 15 10 5 5 10 16 12 19l1 0c-1-4-5-15-10-21-4-6-11-12-17-14-6-3-14-1-20 0-7 1-16 4-21 6-6 2-10 5-13 7-3 2-3 4-4 4z" fill="#f4f0e6"/>
+          <path d="M217 340c0 6 2 22 3 35 1 14 1 31 1 47 0 16-1 27-2 51-1 24-3 62-4 94-2 32-4 84-5 100l0 0c1-16 4-68 6-100 2-32 4-70 6-94 1-24 2-35 2-51 1-16-1-33-2-47-1-13-3-29-4-35zM107 390c2 5 8 17 11 27 3 11 6 23 7 36 1 13-1 26-2 41-2 14-5 30-7 43-3 14-7 31-8 37l0 0c1-6 6-23 10-36 3-14 6-30 8-44 2-14 4-28 3-41-1-13-5-26-8-37-4-10-11-22-13-26zM317 407c-1 4-5 14-6 23-1 8-3 19-2 29 0 10 2 20 5 31 2 11 7 24 11 35 4 11 11 26 13 31l0 0c-2-5-8-21-11-32-4-11-8-24-10-35-3-11-4-20-4-30-1-10 0-20 1-29 1-8 4-19 4-23zM63 530c2 1 9 3 14 6 5 3 11 6 15 11 4 4 8 10 11 17 3 7 6 17 8 26 2 8 3 21 4 25l0 0c0-4-1-17-2-26-2-8-4-19-7-26-3-8-7-14-11-19-5-5-11-8-17-11-5-2-12-3-15-4zM57 579c2 0 7 1 11 3 4 1 9 2 13 5 3 3 6 8 9 12 2 5 5 11 6 13l0 0c0-3-2-9-5-13-2-5-5-11-8-15-4-3-10-4-14-5-4-1-10-1-11-1zM405 428c0 2-4 9-5 15-2 6-5 14-5 21-1 7 0 16 0 22 1 7 3 15 3 18l0 0c0-3-1-11-1-18 0-6 0-15 0-22 1-7 4-14 5-20 2-6 4-13 5-16zM382 432c-1 3-5 10-7 17-1 7-4 15-4 23-1 8 1 17 3 25 1 7 3 16 4 19l0 0c0-3-2-12-3-20-1-7-2-16-2-24 1-8 3-16 5-22 1-7 4-15 4-18zM263 467c2 4 9 14 13 23 4 9 9 21 11 33 3 12 4 24 5 40 1 16 0 36-1 53-1 18-4 43-5 51l0 0c1-8 5-33 6-50 1-18 3-38 3-54-1-16-2-28-5-41-2-12-7-24-12-33-4-9-11-19-14-23zM167 485c-1 4-5 13-7 24-2 11-5 22-5 39-1 17 0 44 1 64 1 20 3 46 4 55l0 0c-1-9-2-35-2-55 0-20-1-47-1-64 1-17 4-28 5-38 2-11 5-21 6-25z" fill="#b88a3a" opacity="0.72"/>
+          <!-- 紋（四つ目菱） -->
+          <path d="M221 400l26 26-26 26-26-26z" fill="#0d0b09"/>
+          <path d="M221 406l9 9-9 9-9-9zM221 428l9 9-9 9-9-9zM210 417l9 9-9 9-9-9zM232 417l9 9-9 9-9-9z" fill="#f4f0e6"/>
+          <!-- 拡大鏡と手 -->
+          <path d="M446 400L466 358" stroke="#6a4a30" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="477" cy="332" r="28" fill="#f4f0e6" fill-opacity=".18" stroke="#b88a3a" stroke-width="5"/>
+          <path d="M460 325q4-13 16-16" fill="none" stroke="#f4f0e6" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <path d="M412 416c2-3 6-13 10-18 4-5 11-9 16-11 5-2 10-3 14-2 4 1 8 4 10 6 2 2-1 5-1 8 0 3 3 5 3 7 0 2-4 5-5 7-1 2-1 5-3 7-2 2-8 1-12 3-4 2-10 9-12 11-2-1-9-5-12-8-3-3-7-8-8-10z" fill="#c9ad78"/>
+          <path d="M413 416c0-2 3-7 5-11 2-3 5-7 8-10 3-2 7-5 11-6 3-2 6-2 9-3 2 0 5 0 7 1 2 0 5 2 6 3 2 1 2 2 2 4 0 1-2 3-1 5 0 2 2 4 2 5 1 1 1 2 0 3 0 1-3 3-3 4-1 2-1 4-2 6-1 1-1 2-2 3-2 0-5 0-8 1-3 1-6 3-8 6-3 2-6 5-7 7l0 0c1-1 5-5 7-7 3-1 6-3 8-4 3-1 6-1 8-2 2-1 3-3 4-4 1-1 1-3 2-4 0-2 3-3 3-5 1-1 1-4 1-5-1-2-2-3-3-4 0-2 2-3 2-5 0-2-1-4-3-6-1-2-4-3-7-4-3-1-6-1-9 0-3 0-6 1-9 3-4 2-8 4-11 7-3 3-6 7-8 11-3 3-5 9-6 11zM438 399c1 0 3 0 5 0 2 0 5 0 7 0 2 0 4 0 6 0 2 0 4 0 5 0l0 0c-1-1-3-1-5-2-1 0-4-1-6-1-2 0-5 1-7 1-2 1-4 1-5 2zM438 408c1 0 3 0 5 1 2 0 5 0 7 0 2 1 3 1 5 2 1 0 3 1 4 1l0 0c0-1-2-2-3-3-2-1-4-2-6-2-2-1-5-1-7-1-2 1-4 1-5 1zM436 392c-1 0-3 2-4 4-1 1-3 4-3 6 0 2 2 5 3 7 1 2 3 4 4 5l0 0c0-1-2-4-3-6-1-2-2-4-2-6 0-2 2-4 2-5 1-2 3-4 3-5z" fill="#5a3d22"/>
         </svg>
       </div>
-      <div class="reveal d1">
-        <h3>佐藤 雅彦<small>SATO MASAHIKO ── 三代目</small></h3>
-        <div class="kunkou">
-          <span>京都美術倶楽部 ・ 正会員</span>
-          <span>近世やきもの研究</span>
-          <span>古文人画 鑑定</span>
-          <span>非常勤講師 ・ 美術史</span>
-        </div>
-        <p>昭和四十一年 京都生まれ。学習院大学 文学部 哲学科 美学美術史専攻 卒業後、東京国立博物館 客員研究員を経て、当家に戻り家業を継ぐ。学界においては近世やきものに関する論文を多数発表。新潟県立美術館・大和文華館にて講演実績あり。</p>
-        <p>現在は京都の店頭に立つ傍ら、月に一度、東京の馴染みのお客様のもとへ伺っている。鑑定の依頼・買取の御相談は、お電話にて。</p>
+      <div class="reveal">
+        <h3><span class="ma">水越</span>宗彦<small>MIZUKOSHI MUNEHIKO ―― 三代目</small></h3>
+        <div class="kunkou"><span>京都の美術商組合・正会員</span><span>近世やきもの研究</span><span>古文人画鑑定</span><span>非常勤講師・美術史</span></div>
+        <p>昭和四十一年、<wbr>京都生まれ。<wbr>都内の大学で<wbr>美学美術史を<wbr>専攻。<wbr>卒業後、<wbr>都内の博物館の<wbr>客員研究員を<wbr>経て、<wbr>当家に<wbr>戻り<wbr>家業を<wbr>継ぐ。<wbr>学界に<wbr>おいては<wbr>近世<wbr>やきものに<wbr>関する<wbr>論文を<wbr>多数<wbr>発表。<wbr>地方の美術館での<wbr>講演実績あり。</p>
+        <p>現在は<wbr>京都の<wbr>店頭に<wbr>立つ傍ら、<wbr>月に一度、<wbr>東京の<wbr>馴染みの<wbr>お客様の<wbr>もとへ<wbr>伺っている。<wbr>鑑定の<wbr>依頼・<wbr>買取の<wbr>御相談は、<wbr>お電話にて。</p>
       </div>
     </div>
   </section>
 
   <section id="annai" class="annai">
     <div>
-      <h3>御来店</h3>
+      <h2>御来店</h2>
       <dl>
-        <dt>店名</dt><dd>古美術 一徳 ・ 京都本店</dd>
-        <dt>店主</dt><dd>佐藤 雅彦（三代目）</dd>
-        <dt>所在</dt><dd>京都市上京区 寺之内通 新町西入<br>古美術 一徳ビル 一階</dd>
-        <dt>電話</dt><dd>○七五 ─ 四四一 ─ ××○○</dd>
-        <dt>営業</dt><dd>木 ・ 金 ・ 土 / 一一時 ─ 一八時<br>（御来店は要事前連絡）</dd>
-        <dt>定休</dt><dd>日 ・ 月 ・ 火 ・ 水</dd>
-        <dt>所属</dt><dd>京都美術倶楽部 ・ 古美術商組合</dd>
-        <dt>古物商</dt><dd>京都府公安委員会 第六一一〇〇 ─ ○○○○○○ 号</dd>
+        <dt>店名</dt><dd><span class="ma">古美術</span>一徳・京都本店</dd>
+        <dt>店主</dt><dd>水越宗彦（三代目）</dd>
+        <dt>所在</dt><dd><span class="ph">京都市上京区</span><span class="ph">寺之内通新町西入</span><br><span class="ma">古美術</span>一徳ビル一階</dd>
+        <dt id="denwa">電話</dt><dd>〇七五（四四一）××○○</dd>
+        <dt>営業</dt><dd><span class="ph ma">木・金・土</span><span class="ph">十一時より十八時</span><br>（御来店は要事前連絡）</dd>
+        <dt>定休</dt><dd>日・月・火・水</dd>
+        <dt>所属</dt><dd><span class="ph">京都の</span><span class="ph">美術商組合</span></dd>
+        <dt>古物商</dt><dd><span class="ph ma">京都府公安委員会</span><span class="ph">第六一一〇〇-○○○○○○号</span></dd>
       </dl>
     </div>
     <div class="yotei">
-      <h3>来店予約と鑑定</h3>
-      <p>当店は完全予約制でございます。御来店をご希望の方は、御来店の三日前までを目安に、お電話または手紙にて御連絡を賜りますよう、お願い申し上げます。</p>
-      <p>鑑定の御相談につきましても、写真と寸法・伝来を御明記の上、書面にてお問い合わせください。御所蔵品の御相談には、改めて店主より日時を御指定の上、御返事申し上げます。</p>
-      <p>古美術の商いは、急ぐべきものではありません。一服のお茶を差し上げながら、ゆっくりと品を御覧いただける時間を、当店は何より大切にしております。</p>
-      <a href="#" class="pred">来店予約のお問い合わせ</a>
+      <h2>来店予約と鑑定</h2>
+      <p>当店は<wbr>完全予約制で<wbr>ございます。<wbr>御来店を<wbr>ご希望の<wbr>方は、<wbr>御来店の<wbr>三日前までを<wbr>目安に、<wbr>お電話<wbr>または<wbr>手紙にて<wbr>御連絡を<wbr>賜りますよう、<wbr>お願い申し上げます。</p>
+      <p>鑑定の<wbr>御相談に<wbr>つきましても、<wbr>写真と<wbr>寸法・<wbr>伝来を<wbr>御明記の上、<wbr>書面にて<wbr>お問い合わせ<wbr>ください。<wbr>御所蔵品の<wbr>御相談には、<wbr>改めて<wbr>店主より<wbr>日時を<wbr>御指定の上、<wbr>御返事申し上げます。</p>
+      <p>古美術の<wbr>商いは、<wbr>急ぐべき<wbr>ものでは<wbr>ありません。<wbr>一服の<wbr>お茶を<wbr>差し上げながら、<wbr>ゆっくりと<wbr>品を<wbr>御覧いただける<wbr>時間を、<wbr>当店は<wbr>何より<wbr>大切にしております。</p>
+      <a class="btn" href="#denwa">来店予約のお問い合わせ</a>
     </div>
   </section>
 
@@ -1022,20 +1136,28 @@
 
 <footer>
   <div class="end">
-    <a class="brand" href="../">
-      <span class="seal">徳</span>
-      <span class="brand-name">古美術 一徳<small>IKKOKU</small></span>
+    <a class="brand" href="#main">
+      <span class="seal" aria-hidden="true">徳</span>
+      <span class="brand-name"><span class="ma">古美術</span>一徳<small>ITTOKU</small></span>
     </a>
-    <ul class="links" style="list-style:none">
-      <li>逸品列伝</li>
-      <li>鑑識</li>
-      <li>来歴</li>
-      <li>主人</li>
-      <li>来店</li>
+    <ul class="links">
+      <li><a href="#ippin">逸品列伝</a></li>
+      <li><a href="#kanshiki">鑑識</a></li>
+      <li><a href="#raireki">来歴</a></li>
+      <li><a href="#shujin">主人</a></li>
+      <li><a href="#annai">来店</a></li>
     </ul>
   </div>
-  <div class="copyr">© 令和六年 古美術 一徳 ・ IKKOKU ─ 骨董デザイン研究のための架空店舗です</div>
+  <p class="copyr"><span class="ph">© 令和六年　古美術一徳・ITTOKU</span><span class="ph">骨董デザイン研究のための架空店舗です</span></p>
 </footer>
 
+<script>
+  const menu=document.getElementById('site-menu');
+  menu.addEventListener('click',e=>{if(e.target.closest('a')&&menu.matches(':popover-open'))menu.hidePopover()});
+  // 下の節は、画面に入ったときに静かに現す。隠すのは、ここで印を付けたものだけ。
+  // 上の余白を大きく取り、速く流して通り過ぎたものも必ず現す
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}},{rootMargin:'99999px 0px -6%'});
+  for(const el of document.querySelectorAll('.reveal'))if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wait');io.observe(el)}
+</script>
 </body>
 </html>
